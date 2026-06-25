@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Contato — New Light by Rocca</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <style>
+    .contact-page-hero {
+      min-height: 320px;
+      display: flex;
+      align-items: flex-end;
+      padding: calc(var(--nav-h) + 40px) 0 60px;
+      position: relative;
+      overflow: hidden;
+    }
+    .contact-page-hero-bg {
+      position: absolute; inset: 0;
+      background:
+        radial-gradient(ellipse 60% 80% at 50% 100%, rgba(200,80,192,0.2) 0%, transparent 70%),
+        linear-gradient(160deg, #05050d 0%, #0c0518 100%);
+    }
+    .contact-page-hero-line {
+      position: absolute; bottom: 0; left: 0; right: 0; height: 1px;
+      background: linear-gradient(90deg, transparent, var(--neon-purple) 50%, transparent);
+      opacity: 0.5;
+    }
+    .contact-page-hero-content { position: relative; z-index: 1; }
+    .contact-page-hero h1 {
+      font-family: var(--font-display);
+      font-size: clamp(3.5rem, 9vw, 7rem);
+      line-height: 0.9; letter-spacing: 0.04em;
+      background: var(--grad-text);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+    }
+    .contact-page-hero p {
+      font-size: 1rem; color: var(--text-secondary);
+      max-width: 520px; margin-top: 16px; line-height: 1.6;
+    }
+    .back-link { display: inline-flex; align-items: center; gap: 8px; font-family: var(--font-condensed); font-size: 0.75rem; font-weight: 600; letter-spacing: 0.15em; text-transform: uppercase; color: var(--text-muted); margin-bottom: 20px; transition: color 0.2s; }
+    .back-link:hover { color: var(--neon-cyan); }
+    .back-link svg { width: 16px; height: 16px; }
+
+    /* Map placeholder */
+    .map-placeholder {
+      width: 100%;
+      height: 300px;
+      background: var(--grad-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      margin-top: 40px;
+    }
+    .map-placeholder svg { width: 40px; height: 40px; color: var(--neon-purple); opacity: 0.5; }
+    .map-placeholder p { font-family: var(--font-condensed); font-size: 0.8rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--text-muted); }
+
+    /* WhatsApp CTA */
+    .whatsapp-cta {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 20px 28px;
+      background: linear-gradient(135deg, rgba(37,211,102,0.1), rgba(37,211,102,0.05));
+      border: 1px solid rgba(37,211,102,0.25);
+      border-radius: var(--radius);
+      margin-bottom: 28px;
+      transition: var(--transition);
+      text-decoration: none;
+    }
+    .whatsapp-cta:hover {
+      background: linear-gradient(135deg, rgba(37,211,102,0.18), rgba(37,211,102,0.08));
+      border-color: rgba(37,211,102,0.5);
+      transform: translateY(-2px);
+    }
+    .whatsapp-cta svg { width: 32px; height: 32px; color: #25d366; flex-shrink: 0; }
+    .whatsapp-cta-text {}
+    .whatsapp-cta-label { font-family: var(--font-condensed); font-size: 0.7rem; letter-spacing: 0.15em; text-transform: uppercase; color: rgba(37,211,102,0.7); margin-bottom: 2px; }
+    .whatsapp-cta-value { font-size: 1.05rem; font-weight: 600; color: var(--text-primary); }
+  </style>
+</head>
+<body>
+
+<nav class="nav scrolled">
+  <a href="index.html" class="nav-logo">
+    <img src="logo/logo-home.png" alt="New Light by Rocca" />
+  </a>
+  <ul class="nav-links" id="nav-links">
+    <li><a href="produtos/iluminacao.html">Produtos</a></li>
+    <li><a href="contato.html" style="color:var(--neon-cyan)" class="btn-nav">Contato</a></li>
+  </ul>
+  <button class="nav-toggle" aria-controls="nav-links" aria-expanded="false">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<!-- HERO -->
+<section class="contact-page-hero">
+  <div class="contact-page-hero-bg"></div>
+  <div class="contact-page-hero-line"></div>
+  <div class="container contact-page-hero-content">
+    <a href="index.html" class="back-link">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="15 18 9 12 15 6"/></svg>
+      Início
+    </a>
+    <h1>Fale com<br>a gente</h1>
+    <p>Pronto para montar o projeto de iluminação ideal? Nossa equipe responde rápido. Solicite um orçamento sem compromisso.</p>
+  </div>
+</section>
+
+<!-- CONTACT CONTENT -->
+<section class="section contact-page">
+  <div class="container">
+    <div class="contact-grid">
+
+      <!-- LEFT -->
+      <div class="contact-left reveal">
+        <span class="section-label">Canais de Atendimento</span>
+        <h2 class="contact-tagline" style="font-size: clamp(2rem,4vw,3rem); margin-bottom:24px">
+          RESPOSTA<br>
+          <span class="grad-text">RÁPIDA</span><br>
+          GARANTIDA
+        </h2>
+
+        <!-- WhatsApp CTA -->
+        <a href="https://wa.me/5548999845061" class="whatsapp-cta" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+          <div class="whatsapp-cta-text">
+            <p class="whatsapp-cta-label">Whatsapp — Atendimento imediato</p>
+            <p class="whatsapp-cta-value">(48) 99984-5061</p>
+          </div>
+        </a>
+
+        <ul class="contact-info-list">
+          <li class="contact-info-item">
+            <span class="contact-info-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.78 19.79 19.79 0 01.22 1.1 2 2 0 012.18 0h3a2 2 0 012 1.72 12.84 12.84 0 00.7 2.81 2 2 0 01-.45 2.11L6.91 7.91a16 16 0 006.72 6.72l1.27-1.27a2 2 0 012.11-.45 12.84 12.84 0 002.81.7A2 2 0 0122 16.92z"/></svg>
+            </span>
+            <div>
+              <p class="contact-info-label">Telefone / WhatsApp</p>
+              <p class="contact-info-value">(48) 99984-5061</p>
+            </div>
+          </li>
+          <li class="contact-info-item">
+            <span class="contact-info-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+            </span>
+            <div>
+              <p class="contact-info-label">E-mail</p>
+              <p class="contact-info-value">contato@newlightrocca.com.br</p>
+            </div>
+          </li>
+          <li class="contact-info-item">
+            <span class="contact-info-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+            </span>
+            <div>
+              <p class="contact-info-label">Horário de Atendimento</p>
+              <p class="contact-info-value">Seg–Sex: 9h às 18h<br>Sáb: 9h às 13h</p>
+            </div>
+          </li>
+        </ul>
+      </div>
+
+      <!-- RIGHT — FORM -->
+      <div class="contact-right reveal reveal-delay-1">
+        <form class="contact-form contact-form-el" novalidate>
+          <div style="margin-bottom:28px">
+            <span class="section-label">Envie uma mensagem</span>
+            <h3 style="font-family:var(--font-condensed); font-size:1.4rem; font-weight:700; margin-top:4px">
+              Descreva seu projeto e<br>retornamos em até 2h úteis.
+            </h3>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="nome">Nome *</label>
+              <input type="text" id="nome" name="nome" placeholder="Seu nome completo" required />
+            </div>
+            <div class="form-group">
+              <label for="empresa">Empresa</label>
+              <input type="text" id="empresa" name="empresa" placeholder="Nome da empresa" />
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="email">E-mail *</label>
+              <input type="email" id="email" name="email" placeholder="seu@email.com" required />
+            </div>
+            <div class="form-group">
+              <label for="tel">Telefone</label>
+              <input type="tel" id="tel" name="tel" placeholder="(11) 99999-0000" />
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="assunto">Assunto *</label>
+            <select id="assunto" name="assunto" required>
+              <option value="">Selecione o assunto...</option>
+              <option>Orçamento — Iluminação</option>
+              <option>Orçamento — Painéis de LED</option>
+              <option>Orçamento — Máquina de Fumaça</option>
+              <option>Orçamento — Acessórios</option>
+              <option>Locação para evento</option>
+              <option>Suporte técnico</option>
+              <option>Parceria comercial</option>
+              <option>Outro</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="evento">Tipo de evento</label>
+            <input type="text" id="evento" name="evento" placeholder="Ex: Show, casamento, evento corporativo..." />
+          </div>
+
+          <div class="form-group">
+            <label for="mensagem">Mensagem *</label>
+            <textarea id="mensagem" name="mensagem" placeholder="Descreva seu projeto: local do evento, data, quantidade de equipamentos, dúvidas técnicas..." required></textarea>
+          </div>
+
+          <button type="submit" class="btn btn-primary form-submit">
+            Enviar Mensagem →
+          </button>
+
+          <p style="font-size:0.78rem; color:var(--text-muted); margin-top:16px; text-align:center;">
+            Campos com * são obrigatórios. Seus dados são protegidos e não serão compartilhados.
+          </p>
+        </form>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <img src="hero/image-removebg-preview.png" alt="New Light by Rocca" />
+        <p>Especialistas em iluminação profissional de palco, efeitos especiais e painéis de LED.</p>
+        <div class="footer-socials">
+          <a href="#" class="footer-social" aria-label="Instagram">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1112.63 8 4 4 0 0116 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+          </a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>Produtos</h4>
+        <ul>
+          <li><a href="produtos/iluminacao.html">Iluminação</a></li>
+          <li><a href="produtos/paineis-led.html">Painéis de LED</a></li>
+          <li><a href="produtos/maquina-fumaca.html">Máquina de Fumaça</a></li>
+          <li><a href="produtos/outros.html">Acessórios</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2025 New Light by Rocca. Todos os direitos reservados.</p>
+      <p style="color: var(--text-muted); font-size: 0.78rem;">Feito com ✦ para o show perfeito</p>
+    </div>
+  </div>
+</footer>
+
+<script src="js/main.js"></script>
+</body>
+</html>
+

@@ -1,0 +1,96 @@
+﻿<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Spot Iron 600 CMY — New Light by Rocca</title>
+  <link rel="stylesheet" href="../css/style.css" />
+  <style>
+    .prod-page { padding: calc(var(--nav-h) + 60px) 0 80px; min-height: 100vh; }
+    .prod-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; align-items: start; }
+    .prod-img-wrap {
+      position: sticky; top: calc(var(--nav-h) + 32px);
+      background: radial-gradient(ellipse 80% 80% at 50% 40%, rgba(200,80,192,0.18) 0%, rgba(61,8,112,0.15) 50%, transparent 80%),
+                  linear-gradient(160deg, #0d0020 0%, #05050d 100%);
+      border-radius: 24px; border: 1px solid rgba(200,80,192,0.18);
+      aspect-ratio: 4/3; display: flex; align-items: center; justify-content: center;
+      overflow: hidden; position: relative;
+    }
+    .prod-img-wrap img { width: 100%; height: 100%; object-fit: cover; position: relative; z-index: 1; }
+    .prod-img-glow { position: absolute; width: 240px; height: 240px; border-radius: 50%; background: radial-gradient(circle, rgba(200,80,192,0.28) 0%, transparent 70%); animation: prodGlow 3s ease-in-out infinite alternate; }
+    @keyframes prodGlow { from { transform: scale(0.9); opacity: 0.5; } to { transform: scale(1.3); opacity: 1; } }
+    .back-link { display: inline-flex; align-items: center; gap: 8px; margin-bottom: 32px; font-size: 0.75rem; font-weight: 600; letter-spacing: 0.15em; text-transform: uppercase; color: var(--text-muted); transition: color 0.2s; text-decoration: none; }
+    .back-link:hover { color: var(--neon-cyan); }
+    .back-link svg { width: 16px; height: 16px; }
+    .prod-category { font-size: 0.7rem; font-weight: 700; letter-spacing: 0.2em; text-transform: uppercase; color: var(--neon-purple); margin-bottom: 12px; }
+    .prod-name { font-family: var(--font-display); font-size: clamp(2.4rem, 5vw, 4rem); line-height: 0.95; letter-spacing: 0.03em; color: var(--text-primary); margin-bottom: 20px; }
+    .prod-desc { font-size: 1rem; color: var(--text-secondary); line-height: 1.7; margin-bottom: 40px; }
+    .specs-title { font-size: 0.7rem; font-weight: 700; letter-spacing: 0.2em; text-transform: uppercase; color: var(--text-muted); margin-bottom: 16px; }
+    .specs-table { width: 100%; border-collapse: collapse; margin-bottom: 40px; }
+    .specs-table tr { border-bottom: 1px solid rgba(255,255,255,0.06); }
+    .specs-table tr:last-child { border-bottom: none; }
+    .specs-table td { padding: 13px 0; font-size: 0.9rem; }
+    .specs-table td:first-child { color: var(--text-muted); font-size: 0.78rem; letter-spacing: 0.05em; text-transform: uppercase; width: 45%; }
+    .specs-table td:last-child { color: var(--text-primary); font-weight: 500; }
+    .btn-saiba { padding: 16px 44px; background: linear-gradient(135deg, var(--neon-purple), var(--neon-cyan)); border-radius: 100px; font-size: 0.85rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: #fff; text-decoration: none; display: inline-block; transition: opacity 0.2s, transform 0.2s; }
+    .btn-saiba:hover { opacity: 0.85; transform: translateY(-2px); }
+    @media (max-width: 768px) { .prod-grid { grid-template-columns: 1fr; gap: 32px; } .prod-img-wrap { position: static; aspect-ratio: 16/9; } }
+  </style>
+</head>
+<body>
+
+<nav class="nav scrolled">
+  <a href="../index.html" class="nav-logo">
+    <img src="../logo/logo-home.png" alt="New Light by Rocca" />
+  </a>
+  <ul class="nav-links" id="nav-links">
+    <li><a href="iluminacao.html">Iluminação</a></li>
+    <li><a href="paineis-led.html">Painéis LED</a></li>
+    <li><a href="maquina-fumaca.html">Fumaça</a></li>
+    <li><a href="outros.html">Acessórios</a></li>
+    <li><a href="../contato.html" class="btn-nav">Contato</a></li>
+  </ul>
+  <button class="nav-toggle" aria-controls="nav-links" aria-expanded="false">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<section class="prod-page">
+  <div class="container">
+    <a href="iluminacao.html" class="back-link">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="15 18 9 12 15 6"/></svg>
+      Iluminação
+    </a>
+    <div class="prod-grid">
+      <div class="prod-img-wrap">
+        <div class="prod-img-glow"></div>
+        <img src="../equipamentos/spot-1.jpg" alt="Spot Iron 600 CMY" />
+      </div>
+      <div class="prod-info">
+        <p class="prod-category">Moving Head Spot</p>
+        <h1 class="prod-name">Spot Iron<br>600 CMY</h1>
+        <p class="prod-desc">Moving head spot profissional com mistura de cores CMY + CTO linear, zoom de 5° a 55° e função follow spot exclusiva. Controle preciso de cor e foco motorizado tornam este equipamento referência para shows de alto nível.</p>
+        <p class="specs-title">Especificações Técnicas</p>
+        <table class="specs-table">
+          <tr><td>Disco de cor</td><td>6 cores + open</td></tr>
+          <tr><td>Mistura de cores</td><td>CMY + CTO linear</td></tr>
+          <tr><td>Zoom</td><td>Linear 5° – 55°</td></tr>
+          <tr><td>Foco</td><td>Motorizado</td></tr>
+          <tr><td>Follow Spot</td><td>Função exclusiva integrada</td></tr>
+          <tr><td>Pan</td><td>540°</td></tr>
+          <tr><td>Tilt</td><td>270°</td></tr>
+          <tr><td>Protocolo</td><td>DMX-512, RDM</td></tr>
+          <tr><td>Strobe</td><td>1 – 25 Hz</td></tr>
+          <tr><td>Dimmer</td><td>0 – 100% (16 bit)</td></tr>
+          <tr><td>Alimentação</td><td>100–240V AC, 50/60Hz</td></tr>
+        </table>
+        <a href="../contato.html" class="btn-saiba">Saiba Mais</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script src="../js/main.js"></script>
+</body>
+</html>
+

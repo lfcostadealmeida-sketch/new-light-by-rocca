@@ -1,0 +1,89 @@
+﻿<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Fog Machine 1800W DMX — New Light by Rocca</title>
+  <link rel="stylesheet" href="../css/style.css" />
+  <style>
+    .prod-page { padding: calc(var(--nav-h) + 60px) 0 80px; min-height: 100vh; }
+    .prod-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; align-items: start; }
+    .prod-img-wrap { position: sticky; top: calc(var(--nav-h) + 32px); background: radial-gradient(ellipse 80% 80% at 50% 40%, rgba(0,100,180,0.22) 0%, rgba(0,40,80,0.18) 50%, transparent 80%), linear-gradient(160deg, #00050d 0%, #05050d 100%); border-radius: 24px; border: 1px solid rgba(0,180,255,0.15); aspect-ratio: 4/3; display: flex; align-items: center; justify-content: center; overflow: hidden; position: relative; }
+    .prod-img-wrap svg { width: 52%; opacity: 0.75; color: rgba(0,180,255,0.9); }
+    .prod-img-glow { position: absolute; width: 200px; height: 200px; border-radius: 50%; background: radial-gradient(circle, rgba(0,180,255,0.2) 0%, transparent 70%); animation: prodGlow 3s ease-in-out infinite alternate; }
+    @keyframes prodGlow { from { transform: scale(0.9); opacity: 0.6; } to { transform: scale(1.2); opacity: 1; } }
+    .back-link { display: inline-flex; align-items: center; gap: 8px; margin-bottom: 32px; font-size: 0.75rem; font-weight: 600; letter-spacing: 0.15em; text-transform: uppercase; color: var(--text-muted); transition: color 0.2s; }
+    .back-link:hover { color: var(--neon-cyan); }
+    .back-link svg { width: 16px; height: 16px; }
+    .prod-category { font-size: 0.7rem; font-weight: 700; letter-spacing: 0.2em; text-transform: uppercase; color: var(--neon-cyan); margin-bottom: 12px; }
+    .prod-name { font-family: var(--font-display); font-size: clamp(2.2rem, 5vw, 3.8rem); line-height: 1; letter-spacing: 0.03em; color: var(--text-primary); margin-bottom: 20px; }
+    .prod-desc { font-size: 1rem; color: var(--text-secondary); line-height: 1.7; margin-bottom: 40px; }
+    .specs-title { font-size: 0.7rem; font-weight: 700; letter-spacing: 0.2em; text-transform: uppercase; color: var(--text-muted); margin-bottom: 16px; }
+    .specs-table { width: 100%; border-collapse: collapse; margin-bottom: 40px; }
+    .specs-table tr { border-bottom: 1px solid rgba(255,255,255,0.06); }
+    .specs-table tr:last-child { border-bottom: none; }
+    .specs-table td { padding: 12px 0; font-size: 0.9rem; }
+    .specs-table td:first-child { color: var(--text-muted); font-size: 0.78rem; letter-spacing: 0.05em; text-transform: uppercase; width: 45%; }
+    .specs-table td:last-child { color: var(--text-primary); font-weight: 500; }
+    .btn-saiba { padding: 16px 40px; background: linear-gradient(135deg, var(--neon-purple), var(--neon-cyan)); border-radius: 100px; font-size: 0.85rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: #fff; text-decoration: none; display: inline-block; transition: opacity 0.2s, transform 0.2s; }
+    .btn-saiba:hover { opacity: 0.85; transform: translateY(-2px); }
+    @media (max-width: 768px) { .prod-grid { grid-template-columns: 1fr; gap: 32px; } .prod-img-wrap { position: static; aspect-ratio: 16/9; } }
+  </style>
+</head>
+<body>
+<nav class="nav scrolled">
+  <a href="../index.html" class="nav-logo"><img src="../logo/logo-home.png" alt="New Light by Rocca" /></a>
+  <ul class="nav-links" id="nav-links">
+    <li><a href="iluminacao.html">Iluminação</a></li>
+    <li><a href="paineis-led.html">Painéis LED</a></li>
+    <li><a href="maquina-fumaca.html">Fumaça</a></li>
+    <li><a href="outros.html">Acessórios</a></li>
+    <li><a href="../contato.html" class="btn-nav">Contato</a></li>
+  </ul>
+  <button class="nav-toggle" aria-controls="nav-links" aria-expanded="false"><span></span><span></span><span></span></button>
+</nav>
+<section class="prod-page">
+  <div class="container">
+    <a href="maquina-fumaca.html" class="back-link">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="15 18 9 12 15 6"/></svg>
+      Máquina de Fumaça
+    </a>
+    <div class="prod-grid">
+      <div class="prod-img-wrap">
+        <div class="prod-img-glow"></div>
+        <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.5">
+          <rect x="10" y="30" width="36" height="20" rx="4"/>
+          <path d="M46 40h8M46 36h6M46 44h6" stroke-linecap="round"/>
+          <path d="M20 30 Q18 22 24 18 Q30 14 28 8" stroke-linecap="round" fill="none" stroke-opacity="0.6"/>
+          <path d="M30 30 Q28 20 34 16 Q40 12 38 6" stroke-linecap="round" fill="none" stroke-opacity="0.4"/>
+          <circle cx="18" cy="40" r="3" fill="rgba(0,180,255,0.3)" stroke="none"/>
+          <rect x="14" y="34" width="8" height="4" rx="1" fill="rgba(0,180,255,0.15)" stroke="none"/>
+        </svg>
+      </div>
+      <div class="prod-info">
+        <p class="prod-category">Máquina de Fumaça</p>
+        <h1 class="prod-name">Fog Machine<br>1800W DMX</h1>
+        <p class="prod-desc">Máquina de fumaça profissional 1800W com controle DMX completo. Aquecimento rápido em 3 minutos, saída de fumaça densa e uniforme. Ideal para shows, teatros e eventos de médio porte.</p>
+        <p class="specs-title">Especificações Técnicas</p>
+        <table class="specs-table">
+          <tr><td>Potência</td><td>1.800W</td></tr>
+          <tr><td>Saída de fumaça</td><td>30.000 m³/h</td></tr>
+          <tr><td>Aquecimento</td><td>3 minutos</td></tr>
+          <tr><td>Tanque de fluido</td><td>2,5 litros</td></tr>
+          <tr><td>Autonomia</td><td>~45 min (uso contínuo)</td></tr>
+          <tr><td>Controle</td><td>DMX-512, controle remoto</td></tr>
+          <tr><td>Canais DMX</td><td>2 canais</td></tr>
+          <tr><td>Timer</td><td>Integrado (0–600s)</td></tr>
+          <tr><td>Peso</td><td>7,8 kg</td></tr>
+          <tr><td>Dimensões</td><td>480 x 200 x 220 mm</td></tr>
+          <tr><td>Alimentação</td><td>220V AC, 50/60Hz</td></tr>
+        </table>
+        <a href="../contato.html" class="btn-saiba">Saiba Mais</a>
+      </div>
+    </div>
+  </div>
+</section>
+<script src="../js/main.js"></script>
+</body>
+</html>
+

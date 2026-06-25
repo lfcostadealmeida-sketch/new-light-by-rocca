@@ -1,0 +1,114 @@
+﻿<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Beam Pro 200W RGBW — New Light by Rocca</title>
+  <link rel="stylesheet" href="../css/style.css" />
+  <style>
+    .prod-page { padding: calc(var(--nav-h) + 60px) 0 80px; min-height: 100vh; }
+    .prod-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; align-items: start; }
+    .prod-img-wrap {
+      position: sticky; top: calc(var(--nav-h) + 32px);
+      background: radial-gradient(ellipse 80% 80% at 50% 40%, rgba(200,80,192,0.22) 0%, rgba(61,8,112,0.18) 50%, transparent 80%),
+                  linear-gradient(160deg, #0d0020 0%, #05050d 100%);
+      border-radius: 24px; border: 1px solid rgba(200,80,192,0.15);
+      aspect-ratio: 4/3; display: flex; align-items: center; justify-content: center;
+      overflow: hidden;
+    }
+    .prod-img-wrap svg { width: 48%; opacity: 0.7; color: rgba(200,80,192,0.9); }
+    .prod-img-glow {
+      position: absolute; width: 200px; height: 200px; border-radius: 50%;
+      background: radial-gradient(circle, rgba(200,80,192,0.3) 0%, transparent 70%);
+      animation: prodGlow 3s ease-in-out infinite alternate;
+    }
+    @keyframes prodGlow { from { transform: scale(0.9); opacity: 0.6; } to { transform: scale(1.2); opacity: 1; } }
+    .back-link {
+      display: inline-flex; align-items: center; gap: 8px; margin-bottom: 32px;
+      font-size: 0.75rem; font-weight: 600; letter-spacing: 0.15em; text-transform: uppercase;
+      color: var(--text-muted); transition: color 0.2s;
+    }
+    .back-link:hover { color: var(--neon-cyan); }
+    .back-link svg { width: 16px; height: 16px; }
+    .prod-category { font-size: 0.7rem; font-weight: 700; letter-spacing: 0.2em; text-transform: uppercase; color: var(--neon-purple); margin-bottom: 12px; }
+    .prod-name { font-family: var(--font-display); font-size: clamp(2.2rem, 5vw, 3.8rem); line-height: 1; letter-spacing: 0.03em; color: var(--text-primary); margin-bottom: 20px; }
+    .prod-desc { font-size: 1rem; color: var(--text-secondary); line-height: 1.7; margin-bottom: 40px; }
+    .specs-title { font-size: 0.7rem; font-weight: 700; letter-spacing: 0.2em; text-transform: uppercase; color: var(--text-muted); margin-bottom: 16px; }
+    .specs-table { width: 100%; border-collapse: collapse; margin-bottom: 40px; }
+    .specs-table tr { border-bottom: 1px solid rgba(255,255,255,0.06); }
+    .specs-table tr:last-child { border-bottom: none; }
+    .specs-table td { padding: 12px 0; font-size: 0.9rem; }
+    .specs-table td:first-child { color: var(--text-muted); font-size: 0.78rem; letter-spacing: 0.05em; text-transform: uppercase; width: 45%; }
+    .specs-table td:last-child { color: var(--text-primary); font-weight: 500; }
+    .cta-wrap { display: flex; gap: 16px; flex-wrap: wrap; }
+    .btn-saiba { padding: 16px 40px; background: linear-gradient(135deg, var(--neon-purple), var(--neon-cyan)); border-radius: 100px; font-size: 0.85rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: #fff; cursor: pointer; border: none; text-decoration: none; display: inline-block; transition: opacity 0.2s, transform 0.2s; }
+    .btn-saiba:hover { opacity: 0.85; transform: translateY(-2px); }
+    @media (max-width: 768px) {
+      .prod-grid { grid-template-columns: 1fr; gap: 32px; }
+      .prod-img-wrap { position: static; aspect-ratio: 16/9; }
+    }
+  </style>
+</head>
+<body>
+
+<nav class="nav scrolled">
+  <a href="../index.html" class="nav-logo">
+    <img src="../logo/logo-home.png" alt="New Light by Rocca" />
+  </a>
+  <ul class="nav-links" id="nav-links">
+    <li><a href="iluminacao.html">Iluminação</a></li>
+    <li><a href="paineis-led.html">Painéis LED</a></li>
+    <li><a href="maquina-fumaca.html">Fumaça</a></li>
+    <li><a href="outros.html">Acessórios</a></li>
+    <li><a href="../contato.html" class="btn-nav">Contato</a></li>
+  </ul>
+  <button class="nav-toggle" aria-controls="nav-links" aria-expanded="false">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<section class="prod-page">
+  <div class="container">
+    <a href="iluminacao.html" class="back-link">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="15 18 9 12 15 6"/></svg>
+      Iluminação
+    </a>
+    <div class="prod-grid">
+      <div class="prod-img-wrap">
+        <div class="prod-img-glow"></div>
+        <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.5">
+          <circle cx="32" cy="22" r="10"/><path d="M32 32v16M20 48h24M16 18l-8-8M48 18l8-8M12 28l-10 2M52 28l10 2"/>
+          <circle cx="32" cy="22" r="5" fill="rgba(200,80,192,0.4)" stroke="none"/>
+          <path d="M26 22 Q32 14 38 22" stroke-opacity="0.5"/>
+        </svg>
+      </div>
+      <div class="prod-info">
+        <p class="prod-category">Moving Head</p>
+        <h1 class="prod-name">Beam Pro<br>200W RGBW</h1>
+        <p class="prod-desc">Moving head beam de alto desempenho com motor de passo preciso, gobo duplo intercambiável e efeito prism 8-facetas. Projetado para shows de grande porte, festivais e eventos corporativos.</p>
+        <p class="specs-title">Especificações Técnicas</p>
+        <table class="specs-table">
+          <tr><td>Potência</td><td>200W</td></tr>
+          <tr><td>Fonte de luz</td><td>LED RGBW 4 em 1</td></tr>
+          <tr><td>Ângulo de feixe</td><td>2° – 5° (zoom)</td></tr>
+          <tr><td>Pan / Tilt</td><td>540° / 270°</td></tr>
+          <tr><td>Gobo</td><td>9 fixos + 7 rotativos</td></tr>
+          <tr><td>Prism</td><td>8 facetas rotativo</td></tr>
+          <tr><td>Protocolos</td><td>DMX-512, RDM</td></tr>
+          <tr><td>Canais DMX</td><td>16 / 18 canais</td></tr>
+          <tr><td>Strobe</td><td>1 – 25 Hz</td></tr>
+          <tr><td>Peso</td><td>9,8 kg</td></tr>
+          <tr><td>Alimentação</td><td>100–240V AC, 50/60Hz</td></tr>
+        </table>
+        <div class="cta-wrap">
+          <a href="../contato.html" class="btn-saiba">Saiba Mais</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script src="../js/main.js"></script>
+</body>
+</html>
+

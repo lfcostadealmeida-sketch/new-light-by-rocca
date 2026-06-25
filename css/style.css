@@ -1,0 +1,1903 @@
+/* =============================================
+   NEW LIGHT by ROCCA — Global Styles
+   ============================================= */
+
+/* Apple system font stack — SF Pro on Apple devices, Helvetica Neue elsewhere */
+
+:root {
+  --bg-void: #05050d;
+  --bg-dark: #0b0b18;
+  --bg-card: #0f0f20;
+  --bg-card-hover: #16162c;
+  --border: rgba(180, 100, 255, 0.12);
+  --border-glow: rgba(180, 100, 255, 0.35);
+
+  --neon-purple: #c850c0;
+  --neon-cyan: #00d4ff;
+  --neon-magenta: #ff2cf7;
+  --neon-blue: #4a6cf7;
+  --grad-primary: linear-gradient(135deg, #c850c0, #4a6cf7, #00d4ff);
+  --grad-text: linear-gradient(90deg, #c850c0 0%, #00d4ff 100%);
+  --grad-card: linear-gradient(145deg, rgba(200,80,192,0.08) 0%, rgba(0,212,255,0.05) 100%);
+
+  --text-primary: #f0eeff;
+  --text-secondary: rgba(240, 238, 255, 0.55);
+  --text-muted: rgba(240, 238, 255, 0.3);
+
+  --font-display: "SF Pro Display", -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
+  --font-condensed: "SF Pro Text", -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
+  --font-body: "SF Pro Text", -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
+
+  --nav-h: 72px;
+  --radius: 16px;
+  --radius-sm: 10px;
+  --transition: 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--bg-void);
+  color: var(--text-primary);
+  font-family: var(--font-body);
+  font-weight: 400;
+  line-height: 1.6;
+  overflow-x: hidden;
+}
+
+a { color: inherit; text-decoration: none; }
+img { display: block; max-width: 100%; }
+button { cursor: pointer; font-family: var(--font-body); }
+
+/* =============================================
+   NOISE OVERLAY
+   ============================================= */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.035'/%3E%3C/svg%3E");
+  background-size: 256px 256px;
+  opacity: 0.4;
+}
+
+/* =============================================
+   SCROLLBAR
+   ============================================= */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: var(--bg-void); }
+::-webkit-scrollbar-thumb { background: var(--neon-purple); border-radius: 3px; }
+
+/* =============================================
+   NAVIGATION
+   ============================================= */
+.nav {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 1000;
+  height: var(--nav-h);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 40px;
+  transition: background var(--transition), backdrop-filter var(--transition);
+}
+
+.nav.scrolled {
+  background: rgba(5, 5, 13, 0.85);
+  backdrop-filter: blur(20px);
+  border-bottom: 1px solid var(--border);
+}
+
+.nav-logo {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  text-decoration: none;
+}
+
+.nav-logo img {
+  height: 40px;
+  width: auto;
+}
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  list-style: none;
+}
+
+.nav-links a {
+  display: inline-flex;
+  align-items: center;
+  padding: 8px 20px;
+  font-family: var(--font-condensed);
+  font-size: 0.85rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--text-secondary);
+  border-radius: 40px;
+  border: 1px solid transparent;
+  transition: var(--transition);
+}
+
+.nav-links a:hover {
+  color: var(--text-primary);
+  border-color: var(--border-glow);
+  background: rgba(200, 80, 192, 0.08);
+}
+
+.nav-links .btn-nav {
+  background: var(--grad-primary);
+  color: #fff;
+  border: none;
+  font-weight: 700;
+  padding: 8px 24px;
+}
+
+.nav-links .btn-nav:hover {
+  opacity: 0.85;
+  transform: translateY(-1px);
+  box-shadow: 0 8px 24px rgba(200, 80, 192, 0.4);
+}
+
+/* Hamburger */
+.nav-toggle {
+  display: none;
+  flex-direction: column;
+  gap: 5px;
+  background: none;
+  border: none;
+  padding: 8px;
+}
+.nav-toggle span {
+  display: block;
+  width: 24px;
+  height: 2px;
+  background: var(--text-primary);
+  border-radius: 2px;
+  transition: var(--transition);
+}
+
+/* =============================================
+   NEON BUTTON — ported from neon-button.tsx
+   ============================================= */
+/* ── LIQUID GLASS BUTTON (base) ─────────────── */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 11px 32px;
+  border-radius: 9999px;
+  font-family: var(--font-condensed);
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  cursor: pointer;
+  position: relative;
+  overflow: visible;
+  background: transparent;
+  border: none;
+  color: rgba(255,255,255,0.92);
+  transition: transform 300ms ease;
+  text-decoration: none;
+}
+.btn:hover { transform: scale(1.05); }
+
+/* variants are all glass — no colored borders */
+.btn-primary, .btn-outline, .btn-ghost { /* identical glass look */ }
+.btn-primary:hover, .btn-outline:hover, .btn-ghost:hover { transform: scale(1.05); }
+
+/* NAV CTA — liquid glass */
+.nav-links .btn-nav {
+  color: rgba(255,255,255,0.92);
+  padding: 7px 22px;
+  font-family: var(--font-condensed);
+  font-size: 0.82rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  border-radius: 9999px;
+  display: inline-flex;
+  align-items: center;
+  position: relative;
+  overflow: visible;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  transition: transform 300ms ease;
+  text-decoration: none;
+}
+.nav-links .btn-nav:hover { transform: scale(1.05); }
+
+/* =============================================
+   SECTION COMMONS
+   ============================================= */
+.section {
+  position: relative;
+  z-index: 1;
+  padding: 100px 0;
+}
+
+.container {
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 0 40px;
+}
+
+.section-header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  margin-bottom: 48px;
+}
+
+.section-header--center {
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.carousel-footer {
+  display: flex;
+  justify-content: center;
+  margin-top: 36px;
+}
+
+/* ── STARDUST BUTTON ─────────────────────────── */
+.stardust-btn {
+  --sd-white: #e6f3ff;
+  --sd-bg: #0a1929;
+  --sd-radius: 100px;
+  outline: none;
+  cursor: pointer;
+  border: 0;
+  position: relative;
+  border-radius: var(--sd-radius);
+  background-color: var(--sd-bg);
+  text-decoration: none;
+  display: inline-block;
+  transition: all 0.2s ease;
+  box-shadow:
+    inset 0 0.3rem 0.9rem rgba(255,255,255,0.3),
+    inset 0 -0.1rem 0.3rem rgba(0,0,0,0.7),
+    inset 0 -0.4rem 0.9rem rgba(255,255,255,0.5),
+    0 3rem 3rem rgba(0,0,0,0.3),
+    0 1rem 1rem -0.6rem rgba(0,0,0,0.8);
+}
+
+.stardust-btn .stardust-wrap {
+  font-size: 0.9rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: rgba(129,216,255,0.9);
+  padding: 18px 40px;
+  border-radius: inherit;
+  position: relative;
+  overflow: hidden;
+}
+
+.stardust-btn .stardust-wrap::before,
+.stardust-btn .stardust-wrap::after {
+  content: "";
+  position: absolute;
+  transition: all 0.3s ease;
+}
+.stardust-btn .stardust-wrap::before {
+  left: -15%; right: -15%;
+  bottom: 25%; top: -100%;
+  border-radius: 50%;
+  background-color: rgba(64,180,255,0.15);
+}
+.stardust-btn .stardust-wrap::after {
+  left: 6%; right: 6%;
+  top: 12%; bottom: 40%;
+  border-radius: 22px 22px 0 0;
+  box-shadow: inset 0 10px 8px -10px rgba(129,216,255,0.6);
+  background: linear-gradient(180deg, rgba(64,180,255,0.25) 0%, transparent 100%);
+}
+
+.stardust-btn .stardust-p {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0;
+  transition: all 0.2s ease;
+  transform: translateY(2%);
+  -webkit-mask-image: linear-gradient(to bottom, rgba(129,216,255,1) 40%, transparent);
+  mask-image: linear-gradient(to bottom, rgba(129,216,255,1) 40%, transparent);
+}
+
+.stardust-btn .stardust-star2 { display: none; }
+
+.stardust-btn:hover .stardust-star1 { display: none; }
+.stardust-btn:hover .stardust-star2 { display: inline; }
+
+.stardust-btn:hover {
+  box-shadow:
+    inset 0 0.3rem 0.5rem rgba(129,216,255,0.4),
+    inset 0 -0.1rem 0.3rem rgba(0,0,0,0.7),
+    inset 0 -0.4rem 0.9rem rgba(64,180,255,0.6),
+    0 3rem 3rem rgba(0,0,0,0.3),
+    0 1rem 1rem -0.6rem rgba(0,0,0,0.8);
+}
+.stardust-btn:hover .stardust-wrap::before { transform: translateY(-5%); }
+.stardust-btn:hover .stardust-wrap::after  { opacity: 0.4; transform: translateY(5%); }
+.stardust-btn:hover .stardust-p            { transform: translateY(-4%); }
+
+.stardust-btn:active {
+  transform: translateY(4px);
+  box-shadow:
+    inset 0 0.3rem 0.5rem rgba(129,216,255,0.5),
+    inset 0 -0.1rem 0.3rem rgba(0,0,0,0.8),
+    inset 0 -0.4rem 0.9rem rgba(64,180,255,0.4),
+    0 3rem 3rem rgba(0,0,0,0.3),
+    0 1rem 1rem -0.6rem rgba(0,0,0,0.8);
+}
+
+}
+
+.section-label {
+  display: block;
+  font-family: var(--font-condensed);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--neon-cyan);
+  margin-bottom: 12px;
+  text-shadow: 0 0 12px rgba(0, 212, 255, 0.6), 0 0 24px rgba(0, 212, 255, 0.2);
+}
+
+.section-title {
+  font-family: var(--font-display);
+  font-size: clamp(2.4rem, 5vw, 3.6rem);
+  line-height: 1;
+  letter-spacing: 0.03em;
+  background: var(--grad-text);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* =============================================
+   GRAD TEXT UTILITY
+   ============================================= */
+.grad-text {
+  background: var(--grad-text);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* =============================================
+   HERO SECTION
+   ============================================= */
+.hero {
+  position: relative;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  background: #000;
+}
+
+/* shader canvas fills the whole hero */
+#hero-shader-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100% !important;
+  height: 100% !important;
+  display: block;
+  z-index: 0;
+}
+
+/* vignette so the logo pops */
+.hero::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: radial-gradient(ellipse 70% 70% at 50% 50%, transparent 20%, rgba(0,0,0,0.55) 100%);
+  pointer-events: none;
+}
+
+/* ── LIQUID GLASS INNER STRUCTURE ───────────── */
+/* injected by JS into every .btn/.btn-card/.btn-heart/.btn-nav */
+
+/* shadow layer — creates glass rim effect */
+.lg-shadow {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  z-index: 0;
+  box-shadow:
+    0 0 8px rgba(0,0,0,0.03),
+    0 2px 6px rgba(0,0,0,0.08),
+    inset 3px 3px 0.5px -3.5px rgba(255,255,255,0.09),
+    inset -3px -3px 0.5px -3.5px rgba(255,255,255,0.85),
+    inset 1px 1px 1px -0.5px rgba(255,255,255,0.6),
+    inset -1px -1px 1px -0.5px rgba(255,255,255,0.6),
+    inset 0 0 6px 6px rgba(255,255,255,0.12),
+    inset 0 0 2px 2px rgba(255,255,255,0.06),
+    0 0 12px rgba(0,0,0,0.15);
+}
+
+/* backdrop layer — glass distortion filter */
+.lg-bg {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  overflow: hidden;
+  backdrop-filter: url("#lg-glass-filter");
+  -webkit-backdrop-filter: url("#lg-glass-filter");
+  z-index: -1;
+  pointer-events: none;
+}
+
+/* text/content layer — sits on top */
+.lg-text {
+  position: relative;
+  z-index: 10;
+  pointer-events: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: inherit;
+}
+
+/* centered logo wrapper */
+.hero-center {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  padding: 0 40px;
+  gap: 80px;
+}
+
+.hero-logo-large {
+  width: clamp(280px, 46vw, 620px);
+  filter:
+    drop-shadow(0 0 48px rgba(200, 80, 192, 0.75))
+    drop-shadow(0 0 100px rgba(0, 212, 255, 0.45));
+  animation: float 6s ease-in-out infinite;
+}
+
+/* "TUDO É LUZ" tagline */
+.gooey-tagline {
+  position: relative;
+  opacity: 0;
+  animation: fadeSlideUp 1s 0.4s forwards;
+}
+
+.gooey-filter-svg {
+  position: absolute;
+  width: 0;
+  height: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.gooey-morph-container {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  height: clamp(4rem, 10vw, 90px);
+  filter: url(#gooey-threshold);
+}
+
+.gooey-text1,
+.gooey-text2 {
+  position: absolute;
+  display: inline-block;
+  white-space: nowrap;
+  text-align: center;
+  font-family: "SF Pro Display", -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
+  font-size: clamp(1.8rem, 5vw, 52px);
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  line-height: 1;
+  text-transform: uppercase;
+  color: #00D4FF;
+  user-select: none;
+}
+
+.hero-scroll-hint {
+  position: absolute;
+  bottom: 36px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-condensed);
+  font-size: 0.7rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  animation: fadeIn 1.5s 1.5s forwards;
+  opacity: 0;
+}
+
+.scroll-line {
+  width: 1px;
+  height: 48px;
+  background: linear-gradient(to bottom, var(--neon-cyan), transparent);
+  animation: scrollPulse 2s ease-in-out infinite;
+}
+
+/* =============================================
+   CAROUSEL SECTIONS
+   ============================================= */
+.carousel-section {
+  padding: 80px 0;
+  border-top: 1px solid var(--border);
+}
+
+.carousel-section:nth-child(even) {
+  background: linear-gradient(180deg, rgba(200,80,192,0.03) 0%, transparent 100%);
+}
+
+/* ── AURA CORE canvas (Card 2 background) ───── */
+#iluminacao {
+  position: relative;
+  overflow: hidden;
+  border-top: none;
+  background: #000;
+}
+
+#aura-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100% !important;
+  height: 100% !important;
+  z-index: 0;
+  pointer-events: none;
+  opacity: 0.88;
+}
+
+/* content floats above canvas */
+#iluminacao .container {
+  position: relative;
+  z-index: 1;
+}
+
+/* gradient fade: hero (black) → aura (top of card 2) */
+#iluminacao::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 220px;
+  background: linear-gradient(to bottom, #000 0%, transparent 100%);
+  z-index: 2;
+  pointer-events: none;
+}
+
+/* gradient fade: aura → next section (bottom of card 2) */
+#iluminacao::after {
+  content: '';
+  position: absolute;
+  bottom: 0; left: 0; right: 0;
+  height: 160px;
+  background: linear-gradient(to top, #000 0%, transparent 100%);
+  z-index: 2;
+  pointer-events: none;
+}
+
+/* ── RADIAL-2 canvas (Card 3 — Painéis de LED) ── */
+#paineis-led {
+  position: relative;
+  overflow: hidden;
+  border-top: none;
+  background: #000;
+}
+
+#led-bars {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  opacity: 0.75;
+}
+
+#paineis-led .container {
+  position: relative;
+  z-index: 1;
+}
+
+/* gradient fade: iluminacao → paineis (top) */
+#paineis-led::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 200px;
+  background: linear-gradient(to bottom, #000 0%, transparent 100%);
+  z-index: 2;
+  pointer-events: none;
+}
+
+/* gradient fade: paineis → next section (bottom) */
+#paineis-led::after {
+  content: '';
+  position: absolute;
+  bottom: 0; left: 0; right: 0;
+  height: 160px;
+  background: linear-gradient(to top, #000 0%, transparent 100%);
+  z-index: 2;
+  pointer-events: none;
+}
+
+/* ── MORPHING LIGHT canvas (Card 5 — Outros) ── */
+#outros {
+  position: relative;
+  overflow: hidden;
+  border-top: none;
+  background: #000;
+}
+
+#outros-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100% !important;
+  height: 100% !important;
+  z-index: 0;
+  pointer-events: none;
+  opacity: 0.9;
+}
+
+#outros .container {
+  position: relative;
+  z-index: 1;
+}
+
+#outros::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 200px;
+  background: linear-gradient(to bottom, #000 0%, transparent 100%);
+  z-index: 2;
+  pointer-events: none;
+}
+
+#outros::after {
+  content: '';
+  position: absolute;
+  bottom: 0; left: 0; right: 0;
+  height: 160px;
+  background: linear-gradient(to top, #000 0%, transparent 100%);
+  z-index: 2;
+  pointer-events: none;
+}
+
+/* ── INTERACTIVE SHADER canvas (Card 4 — Máquina de Fumaça) ── */
+#maquina-fumaca {
+  position: relative;
+  overflow: hidden;
+  border-top: none;
+  background: #000;
+}
+
+#smoke-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100% !important;
+  height: 100% !important;
+  z-index: 0;
+  pointer-events: none;
+  opacity: 0.85;
+}
+
+#maquina-fumaca .container {
+  position: relative;
+  z-index: 1;
+}
+
+#maquina-fumaca::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 200px;
+  background: linear-gradient(to bottom, #000 0%, transparent 100%);
+  z-index: 2;
+  pointer-events: none;
+}
+
+#maquina-fumaca::after {
+  content: '';
+  position: absolute;
+  bottom: 0; left: 0; right: 0;
+  height: 160px;
+  background: linear-gradient(to top, #000 0%, transparent 100%);
+  z-index: 2;
+  pointer-events: none;
+}
+
+.carousel-wrapper {
+  position: relative;
+  overflow: visible;
+  clip-path: inset(-120px 0 -120px 0); /* clips L/R for carousel slide, allows top/bottom overflow */
+}
+
+.carousel-track {
+  display: flex;
+  gap: 24px;
+  transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform;
+}
+
+.carousel-controls {
+  display: flex;
+  gap: 12px;
+  margin-top: 32px;
+  justify-content: center;
+}
+
+.carousel-btn {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.05);
+  border: 1px solid var(--border);
+  color: var(--text-primary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: var(--transition);
+  flex-shrink: 0;
+}
+
+.carousel-btn:hover {
+  background: rgba(200,80,192,0.15);
+  border-color: var(--neon-purple);
+  transform: scale(1.08);
+}
+
+.carousel-btn svg { width: 18px; height: 18px; }
+
+.carousel-dots {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  justify-content: center;
+  margin-top: 16px;
+}
+
+.carousel-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 3px;
+  background: var(--text-muted);
+  border: none;
+  transition: var(--transition);
+}
+
+.carousel-dot.active {
+  width: 24px;
+  background: var(--neon-purple);
+}
+
+/* =============================================
+   PRODUCT CARD — Portrait e-commerce style (ref 4)
+   + Spotlight Glow (spotlight-card.tsx)
+   ============================================= */
+
+/*
+  Spotlight CSS vars (set by JS pointermove):
+    --x --y --xp --yp
+*/
+.product-card {
+  flex: 0 0 calc(33.333% - 16px);
+  min-width: 240px;
+  display: flex;
+  flex-direction: column;
+  border-radius: 20px;
+  overflow: visible;        /* spotlight border bleeds outside */
+  transition: transform 0.4s cubic-bezier(0.22,1,0.36,1),
+              box-shadow  0.4s cubic-bezier(0.22,1,0.36,1);
+  cursor: pointer;
+  position: relative;
+  touch-action: pan-y; /* allow vertical page scroll when touch starts on a card */
+
+  /* spotlight vars */
+  --base:         280;
+  --spread:       220;
+  --border:       1.5;
+  --size:         340;
+  --radius-px:    20;
+  --border-size:  calc(var(--border) * 1px);
+  --spotlight-size: calc(var(--size) * 1px);
+  --hue: calc(var(--base) + (var(--xp, 0) * var(--spread)));
+
+  /* Apple iOS liquid glass */
+  background-color: rgba(255, 255, 255, 0.07);
+  background-image: radial-gradient(
+    var(--spotlight-size) var(--spotlight-size) at
+    calc(var(--x, -999) * 1px)
+    calc(var(--y, -999) * 1px),
+    hsl(var(--hue) 100% 68% / 0.08),
+    transparent
+  );
+  background-attachment: fixed;
+  backdrop-filter: blur(40px) saturate(180%) brightness(1.05);
+  -webkit-backdrop-filter: blur(40px) saturate(180%) brightness(1.05);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  box-shadow:
+    inset 0 1.5px 1px rgba(255, 255, 255, 0.18),
+    inset 0 -1px 1px rgba(0, 0, 0, 0.25),
+    inset 1px 0 1px rgba(255, 255, 255, 0.06),
+    inset -1px 0 1px rgba(255, 255, 255, 0.06),
+    0 8px 32px rgba(0, 0, 0, 0.45),
+    0 2px 8px rgba(0, 0, 0, 0.3);
+}
+
+/* spotlight border ::before (colour) */
+.product-card::before,
+.product-card::after {
+  pointer-events: none;
+  content: "";
+  position: absolute;
+  inset: calc(var(--border-size) * -1);
+  border: var(--border-size) solid transparent;
+  border-radius: calc(var(--radius-px) * 1px);
+  background-attachment: fixed;
+  background-size: calc(100% + (2 * var(--border-size))) calc(100% + (2 * var(--border-size)));
+  background-repeat: no-repeat;
+  background-position: 50% 50%;
+  -webkit-mask: linear-gradient(transparent, transparent), linear-gradient(white, white);
+  -webkit-mask-clip: padding-box, border-box;
+  -webkit-mask-composite: destination-in;
+  mask: linear-gradient(transparent, transparent), linear-gradient(white, white);
+  mask-clip: padding-box, border-box;
+  mask-composite: intersect;
+}
+
+.product-card::before {
+  background-image: radial-gradient(
+    calc(var(--spotlight-size) * 0.75) calc(var(--spotlight-size) * 0.75) at
+    calc(var(--x, -999) * 1px) calc(var(--y, -999) * 1px),
+    hsl(var(--hue) 100% 55% / 0.9), transparent 100%
+  );
+  filter: brightness(2);
+}
+
+.product-card::after {
+  background-image: radial-gradient(
+    calc(var(--spotlight-size) * 0.42) calc(var(--spotlight-size) * 0.42) at
+    calc(var(--x, -999) * 1px) calc(var(--y, -999) * 1px),
+    hsl(0 0% 100% / 0.6), transparent 100%
+  );
+}
+
+.product-card:hover {
+  transform: translateY(-8px) scale(1.02);
+  box-shadow: 0 28px 64px rgba(200,80,192,0.22);
+}
+
+/* ── IMAGE AREA ─────────────────────────────── */
+.product-card-img {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1 / 1.05;
+  overflow: hidden;
+  border-radius: 18px 18px 0 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+/* per-card gradient meshes — rotate hue per category */
+.product-card-img {
+  background:
+    radial-gradient(ellipse 80% 80% at 20% 20%, rgba(200,80,192,0.35) 0%, transparent 60%),
+    radial-gradient(ellipse 60% 60% at 80% 80%, rgba(0,212,255,0.25) 0%, transparent 60%),
+    radial-gradient(ellipse 100% 100% at 50% 50%, rgba(74,108,247,0.15) 0%, transparent 70%),
+    #0a0a18;
+}
+
+/* Category colour variants */
+.product-card:nth-child(2) .product-card-img {
+  background:
+    radial-gradient(ellipse 70% 70% at 80% 20%, rgba(0,212,255,0.35) 0%, transparent 60%),
+    radial-gradient(ellipse 60% 60% at 20% 80%, rgba(200,80,192,0.2) 0%, transparent 60%),
+    #0a0a18;
+}
+.product-card:nth-child(3) .product-card-img {
+  background:
+    radial-gradient(ellipse 70% 70% at 50% 10%, rgba(200,80,192,0.4) 0%, transparent 55%),
+    radial-gradient(ellipse 50% 50% at 70% 80%, rgba(0,212,255,0.3) 0%, transparent 55%),
+    #0a0a18;
+}
+
+.product-card-img img,
+.product-card-img .product-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.6s cubic-bezier(0.22,1,0.36,1);
+}
+.product-card:hover .product-card-img img,
+.product-card:hover .product-card-img .product-img { transform: scale(1.07); }
+
+/* ── 3D carousel depth effect ───────────────── */
+.product-card {
+  transition: opacity 0.45s ease, filter 0.45s ease, transform 0.45s ease;
+}
+.product-card.card-center {
+  opacity: 1;
+  filter: none;
+  transform: scale(1.03);
+  z-index: 2;
+}
+.product-card.card-side {
+  opacity: 0.55;
+  filter: brightness(0.55) blur(1px);
+  transform: scale(0.95);
+}
+
+/* SVG placeholder icon */
+.img-placeholder {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.img-placeholder svg {
+  width: 96px;
+  height: 96px;
+  color: rgba(255,255,255,0.18);
+  filter: drop-shadow(0 0 24px rgba(200,80,192,0.4));
+}
+
+/* ── BADGE (top-left) ───────────────────────── */
+.badge {
+  position: absolute;
+  top: 14px;
+  left: 14px;
+  padding: 5px 13px;
+  border-radius: 9999px;
+  font-family: var(--font-condensed);
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  background: rgba(200,80,192,0.22);
+  border: 1px solid rgba(200,80,192,0.45);
+  color: var(--text-primary);
+  backdrop-filter: blur(8px);
+}
+
+/* ── HEART (top-right) — liquid glass ───────── */
+.btn-heart {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: transparent;
+  border: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: transform 300ms ease;
+  color: rgba(255,255,255,0.75);
+  z-index: 2;
+  overflow: visible;
+}
+.btn-heart:hover { transform: scale(1.15); color: #ff4d7d; }
+.btn-heart svg { width: 16px; height: 16px; }
+
+/* ── CARD BODY ──────────────────────────────── */
+.product-card-body {
+  padding: 18px 20px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  background: #0f0f20;
+  border-radius: 0 0 18px 18px;
+  flex: 1;
+}
+
+.product-card-category {
+  font-family: var(--font-condensed);
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--neon-cyan);
+  text-shadow: 0 0 10px rgba(0, 212, 255, 0.55), 0 0 20px rgba(0, 212, 255, 0.15);
+}
+
+.product-card-name {
+  font-family: var(--font-condensed);
+  font-size: 1.15rem;
+  font-weight: 700;
+  line-height: 1.2;
+  color: var(--text-primary);
+  margin-bottom: 2px;
+}
+
+/* hide description on landing cards for clean ref-4 look */
+.product-card-desc { display: none; }
+
+/* ── FOOTER: price + cart ───────────────────── */
+.product-card-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 10px;
+  padding-top: 12px;
+  border-top: 1px solid rgba(255,255,255,0.06);
+}
+
+.product-price {
+  display: none;
+  font-family: var(--font-condensed);
+  font-size: 1.3rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  line-height: 1;
+}
+.product-price small {
+  font-size: 0.7rem;
+  color: var(--text-muted);
+  font-weight: 400;
+  margin-left: 2px;
+}
+
+/* Cart button — liquid glass round */
+.btn-card {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background: transparent;
+  border: none;
+  color: rgba(255,255,255,0.9);
+  transition: transform 300ms ease;
+  flex-shrink: 0;
+  position: relative;
+  overflow: visible;
+  cursor: pointer;
+}
+.btn-card:hover { transform: scale(1.1); }
+.btn-card svg { width: 16px; height: 16px; }
+
+.product-card-img {
+  width: 100%;
+  aspect-ratio: 4/3;
+  background: linear-gradient(135deg, #0f0f22, #1a1a32);
+  overflow: hidden;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.product-card-img img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.product-card:hover .product-card-img img {
+  transform: scale(1.06);
+}
+
+.product-card-img .img-placeholder {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+}
+
+.product-card-img .img-placeholder svg {
+  width: 64px;
+  height: 64px;
+  opacity: 0.3;
+}
+
+.product-card-img .img-placeholder span {
+  font-family: var(--font-condensed);
+  font-size: 0.7rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.product-card-img .badge {
+  position: absolute;
+  top: 14px;
+  left: 14px;
+  padding: 4px 12px;
+  border-radius: 20px;
+  font-family: var(--font-condensed);
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  background: var(--grad-primary);
+  color: #fff;
+}
+
+.product-card-body {
+  padding: 24px;
+}
+
+.product-card-category {
+  font-family: var(--font-condensed);
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--neon-cyan);
+  margin-bottom: 8px;
+}
+
+.product-card-name {
+  font-family: var(--font-condensed);
+  font-size: 1.25rem;
+  font-weight: 700;
+  line-height: 1.2;
+  color: var(--text-primary);
+  margin-bottom: 8px;
+}
+
+.product-card-desc {
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+  line-height: 1.5;
+  margin-bottom: 20px;
+}
+
+.product-card-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-top: 16px;
+  border-top: 1px solid var(--border);
+}
+
+.product-price {
+  font-family: var(--font-condensed);
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.product-price small {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  font-weight: 400;
+}
+
+.btn-card svg { width: 18px; height: 18px; }
+
+/* =============================================
+   CONTACT SECTION
+   ============================================= */
+.contact-section {
+  padding: 100px 0;
+  background: linear-gradient(180deg, var(--bg-void) 0%, #0a0520 50%, var(--bg-void) 100%);
+  border-top: 1px solid var(--border);
+  position: relative;
+  overflow: hidden;
+}
+
+/* LAMP BACKGROUND */
+.lamp-bg {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.lamp-scene {
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 60%;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  transform: scaleY(1.3);
+  transform-origin: top center;
+}
+
+/* LEFT CONE */
+.lamp-left-cone,
+.lamp-right-cone {
+  position: absolute;
+  top: 0;
+  height: 220px;
+  width: 0;
+  overflow: visible;
+  transition: width 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.2s;
+}
+
+.lamp-left-cone {
+  right: 50%;
+  background-image: conic-gradient(from 70deg at 100% 0%, #00d4ff 0deg, transparent 40deg, transparent 360deg);
+}
+
+.lamp-right-cone {
+  left: 50%;
+  background-image: conic-gradient(from 250deg at 0% 0%, transparent 0deg, transparent 290deg, #00d4ff 330deg, transparent 360deg);
+}
+
+.lamp-bg.lamp-visible .lamp-left-cone,
+.lamp-bg.lamp-visible .lamp-right-cone {
+  width: min(480px, 46vw);
+}
+
+/* Mask divs — fade out edges of each cone */
+.lamp-mask-bottom {
+  position: absolute;
+  width: 100%; left: 0; bottom: 0;
+  height: 140px;
+  background: linear-gradient(to top, #05050d, transparent);
+}
+
+.lamp-mask-left {
+  position: absolute;
+  width: 140px; left: 0; top: 0;
+  height: 100%;
+  background: linear-gradient(to right, #05050d, transparent);
+}
+
+.lamp-mask-right {
+  position: absolute;
+  width: 140px; right: 0; top: 0;
+  height: 100%;
+  background: linear-gradient(to left, #05050d, transparent);
+}
+
+/* Blur blob behind the beams */
+.lamp-blur-mid {
+  position: absolute;
+  top: 180px;
+  width: 100%; height: 120px;
+  transform: scaleX(1.4);
+  background: #05050d;
+  filter: blur(24px);
+}
+
+/* Large diffuse orb */
+.lamp-orb {
+  position: absolute;
+  top: -20px;
+  width: 0;
+  height: 120px;
+  border-radius: 50%;
+  background: #00d4ff;
+  opacity: 0.35;
+  filter: blur(48px);
+  transition: width 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.2s;
+}
+
+.lamp-bg.lamp-visible .lamp-orb {
+  width: min(400px, 70vw);
+}
+
+/* Bright inner glow */
+.lamp-glow {
+  position: absolute;
+  top: -40px;
+  width: 0;
+  height: 120px;
+  border-radius: 50%;
+  background: rgba(0, 212, 255, 0.7);
+  filter: blur(28px);
+  transition: width 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.3s;
+}
+
+.lamp-bg.lamp-visible .lamp-glow {
+  width: min(200px, 40vw);
+}
+
+/* Horizontal light line */
+.lamp-line {
+  position: absolute;
+  top: 0px;
+  height: 2px;
+  width: 0;
+  background: linear-gradient(90deg, transparent, #33ddff 20%, #ffffff 50%, #33ddff 80%, transparent);
+  box-shadow: 0 0 12px 2px rgba(0, 212, 255, 0.8), 0 0 40px 6px rgba(0, 212, 255, 0.35);
+  transition: width 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.1s;
+}
+
+.lamp-bg.lamp-visible .lamp-line {
+  width: min(500px, 80vw);
+}
+
+/* Covers the very top so it looks like light is coming from a source above */
+.lamp-top-cover {
+  position: absolute;
+  top: -80px;
+  width: 100%;
+  height: 80px;
+  background: #05050d;
+}
+
+.contact-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 80px;
+  align-items: start;
+}
+
+.contact-left {}
+
+.contact-tagline {
+  font-family: var(--font-display);
+  font-size: clamp(2.5rem, 5vw, 4rem);
+  line-height: 1;
+  letter-spacing: 0.03em;
+  margin-bottom: 20px;
+}
+
+.contact-desc {
+  font-size: 1rem;
+  color: var(--text-secondary);
+  line-height: 1.7;
+  margin-bottom: 40px;
+  max-width: 420px;
+}
+
+.contact-info-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.contact-info-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+}
+
+.contact-info-icon {
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  border: 1px solid var(--border-glow);
+  background: rgba(200,80,192,0.08);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.contact-info-icon svg { width: 20px; height: 20px; color: var(--neon-cyan); }
+
+.contact-info-label {
+  font-family: var(--font-condensed);
+  font-size: 0.7rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  margin-bottom: 4px;
+}
+
+.contact-info-value {
+  font-size: 0.95rem;
+  color: var(--text-primary);
+  font-weight: 500;
+}
+
+.contact-form {
+  background: var(--grad-card);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  padding: 40px;
+}
+
+.form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+.form-group {
+  margin-bottom: 20px;
+}
+
+.form-group label {
+  display: block;
+  font-family: var(--font-condensed);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--text-secondary);
+  margin-bottom: 8px;
+}
+
+.form-group input,
+.form-group textarea,
+.form-group select {
+  width: 100%;
+  padding: 14px 18px;
+  background: rgba(255,255,255,0.04);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  color: var(--text-primary);
+  font-family: var(--font-body);
+  font-size: 0.95rem;
+  transition: var(--transition);
+  outline: none;
+  -webkit-appearance: none;
+}
+
+.form-group input:focus,
+.form-group textarea:focus,
+.form-group select:focus {
+  border-color: var(--neon-purple);
+  background: rgba(200,80,192,0.06);
+  box-shadow: 0 0 0 3px rgba(200,80,192,0.12);
+}
+
+.form-group textarea {
+  resize: vertical;
+  min-height: 120px;
+}
+
+.form-group select option { background: var(--bg-dark); }
+
+.form-submit {
+  width: 100%;
+  padding: 16px;
+}
+
+/* =============================================
+   FOOTER
+   ============================================= */
+.footer {
+  background: var(--bg-void);
+  border-top: 1px solid var(--border);
+  padding: 60px 0 32px;
+}
+
+.footer-grid {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr 1fr;
+  gap: 48px;
+  margin-bottom: 60px;
+}
+
+.footer-brand img { height: 40px; margin-bottom: 16px; }
+
+.footer-brand p {
+  font-size: 0.875rem;
+  color: var(--text-secondary);
+  line-height: 1.7;
+  max-width: 260px;
+}
+
+.footer-socials {
+  display: flex;
+  gap: 10px;
+  margin-top: 20px;
+}
+
+.footer-social {
+  width: 36px;
+  height: 36px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: transparent;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: var(--transition);
+}
+
+.footer-social:hover {
+  border-color: var(--neon-purple);
+  background: rgba(200,80,192,0.1);
+}
+
+.footer-social svg { width: 16px; height: 16px; color: var(--text-secondary); }
+
+.footer-col h4 {
+  font-family: var(--font-condensed);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  margin-bottom: 20px;
+}
+
+.footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 12px; }
+
+.footer-col ul a {
+  font-size: 0.88rem;
+  color: var(--text-secondary);
+  transition: color 0.2s;
+}
+
+.footer-col ul a:hover { color: var(--neon-cyan); }
+
+.footer-bottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-top: 28px;
+  border-top: 1px solid var(--border);
+}
+
+.footer-bottom p {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+
+/* =============================================
+   ANIMATIONS
+   ============================================= */
+@keyframes fadeSlideUp {
+  from { opacity: 0; transform: translateY(30px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeSlideRight {
+  from { opacity: 0; transform: translateX(30px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50%       { transform: translateY(-16px); }
+}
+
+@keyframes scrollPulse {
+  0%, 100% { opacity: 0.4; transform: scaleY(1); }
+  50%       { opacity: 1; transform: scaleY(1.2); }
+}
+
+/* Intersection Observer reveal */
+.reveal {
+  opacity: 0;
+  transform: translateY(32px);
+  transition: opacity 0.7s ease, transform 0.7s ease;
+}
+
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.reveal-delay-1 { transition-delay: 0.1s; }
+.reveal-delay-2 { transition-delay: 0.2s; }
+.reveal-delay-3 { transition-delay: 0.3s; }
+
+/* =============================================
+   PAGE HEADER (sub-pages)
+   ============================================= */
+.page-header {
+  padding: calc(var(--nav-h) + 60px) 0 80px;
+  text-align: center;
+  background: linear-gradient(180deg, rgba(200,80,192,0.1) 0%, transparent 100%);
+  border-bottom: 1px solid var(--border);
+}
+
+.page-header h1 {
+  font-family: var(--font-display);
+  font-size: clamp(3rem, 7vw, 5.5rem);
+  letter-spacing: 0.04em;
+  line-height: 1;
+  margin-bottom: 16px;
+}
+
+.page-header p {
+  font-size: 1rem;
+  color: var(--text-secondary);
+  max-width: 520px;
+  margin: 0 auto;
+}
+
+/* =============================================
+   PRODUCT GRID (listing pages)
+   ============================================= */
+.products-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 28px;
+  padding: 60px 0;
+}
+
+.products-grid .product-card {
+  flex: none;
+  min-width: auto;
+}
+
+/* =============================================
+   FILTER BAR
+   ============================================= */
+.filter-bar {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  padding: 32px 0 0;
+}
+
+.filter-btn {
+  padding: 8px 20px;
+  border-radius: 40px;
+  border: 1px solid var(--border);
+  background: transparent;
+  color: var(--text-secondary);
+  font-family: var(--font-condensed);
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  transition: var(--transition);
+}
+
+.filter-btn:hover,
+.filter-btn.active {
+  background: rgba(200,80,192,0.15);
+  border-color: var(--neon-purple);
+  color: var(--text-primary);
+}
+
+/* =============================================
+   PRODUCT DETAIL PAGE
+   ============================================= */
+.product-detail {
+  padding: calc(var(--nav-h) + 40px) 0 80px;
+}
+
+.product-detail-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 80px;
+  align-items: start;
+}
+
+.product-detail-img-wrap {
+  aspect-ratio: 1;
+  background: var(--grad-card);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.product-detail-img-wrap img { width: 100%; height: 100%; object-fit: cover; }
+
+.product-detail-info { }
+
+.breadcrumb {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.78rem;
+  color: var(--text-muted);
+  margin-bottom: 24px;
+}
+
+.breadcrumb a { transition: color 0.2s; }
+.breadcrumb a:hover { color: var(--neon-cyan); }
+.breadcrumb span { color: var(--text-muted); }
+
+.product-detail-category {
+  font-family: var(--font-condensed);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--neon-cyan);
+  margin-bottom: 12px;
+}
+
+.product-detail-name {
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 4vw, 3.2rem);
+  line-height: 1;
+  letter-spacing: 0.03em;
+  margin-bottom: 16px;
+}
+
+.product-detail-desc {
+  font-size: 0.95rem;
+  color: var(--text-secondary);
+  line-height: 1.7;
+  margin-bottom: 28px;
+}
+
+.product-detail-price {
+  font-family: var(--font-condensed);
+  font-size: 2rem;
+  font-weight: 700;
+  margin-bottom: 32px;
+}
+
+.specs-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-bottom: 36px;
+}
+
+.specs-list li {
+  display: flex;
+  gap: 12px;
+  font-size: 0.9rem;
+  color: var(--text-secondary);
+}
+
+.specs-list li::before {
+  content: '✦';
+  color: var(--neon-purple);
+  flex-shrink: 0;
+}
+
+.product-detail-actions {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+/* =============================================
+   CONTACT PAGE STANDALONE
+   ============================================= */
+.contact-page {
+  padding: calc(var(--nav-h) + 60px) 0 100px;
+}
+
+/* =============================================
+   RESPONSIVE
+   ============================================= */
+/* =============================================
+   RESPONSIVE — Desktop → Tablet → Mobile
+   ============================================= */
+
+/* ── Tablet / iPad (≤1024px) ─────────────────── */
+@media (max-width: 1024px) {
+  .hero-content { grid-template-columns: 1fr; gap: 40px; text-align: center; }
+  .hero-sub { margin-left: auto; margin-right: auto; }
+  .hero-actions { justify-content: center; }
+  .hero-visual { display: none; }
+
+  /* carousel shows 2 cards per view (matches JS perView) */
+  .product-card { flex: 0 0 calc(50% - 12px); }
+
+  .contact-grid { grid-template-columns: 1fr; gap: 48px; }
+  .footer-grid { grid-template-columns: 1fr 1fr; gap: 32px; }
+
+  .product-detail-grid { grid-template-columns: 1fr; }
+}
+
+/* ── Mobile (≤768px) ─────────────────────────── */
+@media (max-width: 768px) {
+  :root { --nav-h: 64px; }
+  .container { padding: 0 20px; }
+
+  .nav { padding: 0 20px; }
+  .nav-links { display: none; flex-direction: column; position: absolute; top: var(--nav-h); left: 0; right: 0; background: rgba(5,5,13,0.95); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); padding: 20px; gap: 4px; border-bottom: 1px solid var(--border); }
+  .nav-links.open { display: flex; }
+  .nav-links a { border-radius: 8px; display: block; padding: 12px 16px; }
+  .nav-toggle { display: flex; }
+
+  .section { padding: 40px 0; }
+  .carousel-section { padding: 40px 0; }
+
+  /* hero less tall on mobile so products are closer to the fold */
+  .hero { min-height: 62vh; }
+  .hero-center { justify-content: flex-end; padding-bottom: 48px; }
+  .gooey-tagline { margin-top: 0; }
+
+  /* 1 card per view; lighter effects for performance */
+  .product-card { flex: 0 0 calc(80vw); min-width: auto; }
+  .product-card.card-side { filter: brightness(0.6); }  /* drop blur on mobile (GPU cost) */
+  .product-card:hover { transform: none; }
+
+  /* shorter section fades so content isn't swallowed on small screens */
+  #iluminacao::before, #paineis-led::before,
+  #maquina-fumaca::before, #outros::before { height: 120px; }
+  #iluminacao::after, #paineis-led::after,
+  #maquina-fumaca::after, #outros::after { height: 90px; }
+
+  .form-row { grid-template-columns: 1fr; }
+  .contact-section { padding: 64px 0; }
+  .contact-form { padding: 28px 20px; }
+  .contact-desc { max-width: none; }
+
+  /* prevent iOS zoom-on-focus (inputs must be ≥16px) */
+  .form-group input,
+  .form-group textarea,
+  .form-group select { font-size: 16px; }
+
+  .footer { padding: 48px 0 24px; }
+  .footer-grid { grid-template-columns: 1fr; gap: 32px; margin-bottom: 40px; }
+  .footer-bottom { flex-direction: column; gap: 12px; text-align: center; }
+
+  .section-header { flex-direction: column; gap: 16px; align-items: flex-start; }
+  .section-header--center { align-items: center; }
+
+  .stardust-btn .stardust-wrap { padding: 15px 32px; font-size: 0.82rem; }
+
+  .carousel-track { gap: 16px; }
+  /* allow cards to bleed slightly past container before clipping, prevents left-edge crop */
+  .carousel-wrapper { clip-path: inset(-80px -20px -80px -20px); }
+}
+
+/* ── Small phones (≤480px) ───────────────────── */
+@media (max-width: 480px) {
+  .container { padding: 0 16px; }
+  .nav { padding: 0 16px; }
+
+  .section { padding: 32px 0; }
+  .carousel-section { padding: 32px 0; }
+
+  .product-card { flex: 0 0 calc(86vw); }
+  .product-card-body { padding: 16px; }
+  .product-card-name { font-size: 1.05rem; }
+  .badge { top: 10px; left: 10px; padding: 4px 10px; font-size: 0.62rem; }
+
+  .contact-tagline { font-size: clamp(2.1rem, 11vw, 2.8rem); }
+  .contact-info-icon { width: 38px; height: 38px; }
+
+  .stardust-btn .stardust-wrap { padding: 13px 26px; font-size: 0.78rem; }
+  .carousel-footer { margin-top: 28px; }
+}
+
+/* ── Touch devices: no hover-dependent UI ────── */
+@media (hover: none) {
+  .product-card:hover { transform: none; box-shadow: none; }
+  .product-card:hover .product-card-img img,
+  .product-card:hover .product-card-img .product-img { transform: none; }
+}
+
+/* ── Reduced motion accessibility ────────────── */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+  html { scroll-behavior: auto; }
+}

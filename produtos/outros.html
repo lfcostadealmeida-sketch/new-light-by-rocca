@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Acessórios — New Light by Rocca</title>
+  <link rel="stylesheet" href="../css/style.css" />
+  <style>
+    .page-hero { min-height: 340px; display: flex; align-items: flex-end; padding: calc(var(--nav-h) + 40px) 0 60px; position: relative; overflow: hidden; }
+    .page-hero-bg { position: absolute; inset: 0; background: radial-gradient(ellipse 60% 80% at 80% 40%, rgba(74,108,247,0.18) 0%, transparent 70%), radial-gradient(ellipse 50% 60% at 20% 70%, rgba(0,212,255,0.12) 0%, transparent 60%), linear-gradient(160deg, #05050d 0%, #05080f 100%); }
+    .page-hero-line { position: absolute; bottom: 0; left: 0; right: 0; height: 1px; background: linear-gradient(90deg, transparent, var(--neon-blue) 30%, var(--neon-cyan) 70%, transparent); opacity: 0.4; }
+    .page-hero-content { position: relative; z-index: 1; }
+    .back-link { display: inline-flex; align-items: center; gap: 8px; font-family: var(--font-condensed); font-size: 0.75rem; font-weight: 600; letter-spacing: 0.15em; text-transform: uppercase; color: var(--text-muted); margin-bottom: 20px; transition: color 0.2s; }
+    .back-link:hover { color: var(--neon-cyan); }
+    .back-link svg { width: 16px; height: 16px; }
+    .page-hero h1 { font-family: var(--font-display); font-size: clamp(3rem, 8vw, 6rem); line-height: 0.9; letter-spacing: 0.04em; background: var(--grad-text); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+    .page-hero p { font-size: 1rem; color: var(--text-secondary); max-width: 480px; margin-top: 16px; line-height: 1.6; }
+    .spec-table { width: 100%; border-collapse: collapse; margin-top: 8px; }
+    .spec-table td { padding: 6px 0; font-size: 0.82rem; border-bottom: 1px solid var(--border); color: var(--text-secondary); }
+    .spec-table td:first-child { color: var(--text-muted); font-family: var(--font-condensed); letter-spacing: 0.08em; text-transform: uppercase; font-size: 0.7rem; width: 45%; }
+  </style>
+</head>
+<body>
+
+<nav class="nav scrolled">
+  <a href="../index.html" class="nav-logo">
+    <img src="../logo/logo-home.png" alt="New Light by Rocca" />
+  </a>
+  <ul class="nav-links" id="nav-links">
+    <li><a href="iluminacao.html">Iluminação</a></li>
+    <li><a href="paineis-led.html">Painéis LED</a></li>
+    <li><a href="maquina-fumaca.html">Fumaça</a></li>
+    <li><a href="../index.html#outros" style="color:var(--neon-cyan)">Acessórios</a></li>
+    <li><a href="../contato.html" class="btn-nav">Contato</a></li>
+  </ul>
+  <button class="nav-toggle" aria-controls="nav-links" aria-expanded="false">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<section class="page-hero">
+  <div class="page-hero-bg"></div>
+  <div class="page-hero-line"></div>
+  <div class="container page-hero-content">
+    <a href="../index.html" class="back-link">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="15 18 9 12 15 6"/></svg>
+      Voltar
+    </a>
+    <h1>Acessórios</h1>
+    <p>Lasers, controladores DMX, canhões de confete, máquinas de bolha, estruturas e acessórios para complementar seu show.</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+
+    <div class="filter-bar reveal">
+      <button class="filter-btn active">Todos</button>
+      <button class="filter-btn">Laser</button>
+      <button class="filter-btn">Controladores</button>
+      <button class="filter-btn">Efeitos Especiais</button>
+      <button class="filter-btn">Acessórios</button>
+    </div>
+
+    <div class="products-grid">
+
+      <article class="product-card reveal" id="gancho-retratil" onclick="location.href='gancho-retratil.html'" style="cursor:pointer;">
+        <div class="product-card-img" style="background:radial-gradient(ellipse 80% 80% at 50% 50%, rgba(200,80,192,0.1) 0%, transparent 70%);">
+          <img src="../equipamentos/acessorio-1.jpg" alt="Gancho Retrátil" style="width:100%;height:100%;object-fit:cover;">
+        </div>
+        <div class="product-card-body">
+          <p class="product-card-category">Acessório</p>
+          <h3 class="product-card-name">Gancho Retrátil</h3>
+          <div class="product-card-footer" style="margin-top:16px">
+            <button class="btn-card" onclick="event.stopPropagation();location.href='../contato.html'">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+            </button>
+          </div>
+        </div>
+      </article>
+
+      <article class="product-card reveal reveal-delay-1" onclick="location.href='gancho-retratil.html'" style="cursor:pointer;">
+        <div class="product-card-img" style="background:radial-gradient(ellipse 80% 80% at 50% 50%, rgba(200,80,192,0.1) 0%, transparent 70%);">
+          <img src="../equipamentos/acessorio-1.jpg" alt="Gancho Retrátil" style="width:100%;height:100%;object-fit:cover;">
+        </div>
+        <div class="product-card-body">
+          <p class="product-card-category">Acessório</p>
+          <h3 class="product-card-name">Gancho Retrátil</h3>
+          <div class="product-card-footer" style="margin-top:16px">
+            <button class="btn-card" onclick="event.stopPropagation();location.href='../contato.html'">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+            </button>
+          </div>
+        </div>
+      </article>
+
+      <article class="product-card reveal reveal-delay-2" onclick="location.href='gancho-retratil.html'" style="cursor:pointer;">
+        <div class="product-card-img" style="background:radial-gradient(ellipse 80% 80% at 50% 50%, rgba(200,80,192,0.1) 0%, transparent 70%);">
+          <img src="../equipamentos/acessorio-1.jpg" alt="Gancho Retrátil" style="width:100%;height:100%;object-fit:cover;">
+        </div>
+        <div class="product-card-body">
+          <p class="product-card-category">Acessório</p>
+          <h3 class="product-card-name">Gancho Retrátil</h3>
+          <div class="product-card-footer" style="margin-top:16px">
+            <button class="btn-card" onclick="event.stopPropagation();location.href='../contato.html'">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+            </button>
+          </div>
+        </div>
+      </article>
+
+      <article class="product-card reveal">
+        <div class="product-card-img">
+          <div class="img-placeholder">
+            <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.5">
+              <circle cx="32" cy="32" r="14" stroke-dasharray="4"/>
+              <circle cx="32" cy="32" r="8"/>
+              <circle cx="32" cy="32" r="3" fill="rgba(0,212,255,0.4)" stroke="none"/>
+              <path d="M24 24l-12-12M40 24l12-12M24 40l-12 12M40 40l12 12" stroke="rgba(0,212,255,0.3)" stroke-width="1"/>
+            </svg>
+            <span>Máquina de Bolha</span>
+          </div>
+        </div>
+        <div class="product-card-body">
+          <p class="product-card-category">Efeitos Especiais</p>
+          <h3 class="product-card-name">Máquina de Bolhas DMX</h3>
+          <p class="product-card-desc">Produção contínua de bolhas de sabão. Velocidade ajustável via DMX. Fluido incluso.</p>
+          <table class="spec-table">
+            <tr><td>Produção</td><td>Alta velocidade</td></tr>
+            <tr><td>Fluido</td><td>500ml incluso</td></tr>
+            <tr><td>Controle</td><td>DMX 2 canais</td></tr>
+          </table>
+          <div class="product-card-footer" style="margin-top:16px">
+            <span class="product-price">R$ 280 <small>/ unid.</small></span>
+            <button class="btn-card"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></button>
+          </div>
+        </div>
+      </article>
+
+      <article class="product-card reveal reveal-delay-1">
+        <div class="product-card-img">
+          <div class="img-placeholder">
+            <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.5">
+              <rect x="10" y="36" width="44" height="8" rx="2"/>
+              <rect x="16" y="28" width="32" height="8" rx="2"/>
+              <rect x="22" y="20" width="20" height="8" rx="2"/>
+              <line x1="20" y1="44" x2="20" y2="52"/>
+              <line x1="44" y1="44" x2="44" y2="52"/>
+              <line x1="32" y1="44" x2="32" y2="52"/>
+            </svg>
+            <span>Treliça de Alumínio</span>
+          </div>
+        </div>
+        <div class="product-card-body">
+          <p class="product-card-category">Estrutura</p>
+          <h3 class="product-card-name">Treliça Quadrada 30×30cm</h3>
+          <p class="product-card-desc">Treliça de alumínio para suporte de equipamentos de iluminação. Seção 30×30, barra de 2m.</p>
+          <table class="spec-table">
+            <tr><td>Seção</td><td>30 × 30cm</td></tr>
+            <tr><td>Comprimento</td><td>2 metros</td></tr>
+            <tr><td>Carga</td><td>Até 150kg/m</td></tr>
+          </table>
+          <div class="product-card-footer" style="margin-top:16px">
+            <span class="product-price">R$ 190 <small>/ barra</small></span>
+            <button class="btn-card"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></button>
+          </div>
+        </div>
+      </article>
+
+      <article class="product-card reveal reveal-delay-2">
+        <div class="product-card-img">
+          <div class="img-placeholder">
+            <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.5">
+              <rect x="12" y="20" width="40" height="24" rx="3"/>
+              <circle cx="22" cy="32" r="5" fill="rgba(200,80,192,0.2)"/>
+              <circle cx="32" cy="32" r="5" fill="rgba(0,212,255,0.2)"/>
+              <circle cx="42" cy="32" r="5" fill="rgba(200,80,192,0.1)"/>
+              <path d="M12 44h40" stroke-width="0.5"/>
+              <rect x="26" y="44" width="12" height="6" rx="1"/>
+            </svg>
+            <span>Dimmer Pack 4x2400W</span>
+          </div>
+        </div>
+        <div class="product-card-body">
+          <p class="product-card-category">Controlador</p>
+          <h3 class="product-card-name">Dimmer Pack 4×2400W DMX</h3>
+          <p class="product-card-desc">4 canais de dimmer independentes com 2400W cada. Protocolo DMX512, modo manual e automático.</p>
+          <table class="spec-table">
+            <tr><td>Canais</td><td>4 independentes</td></tr>
+            <tr><td>Potência</td><td>2400W por canal</td></tr>
+            <tr><td>Protocolo</td><td>DMX512</td></tr>
+          </table>
+          <div class="product-card-footer" style="margin-top:16px">
+            <span class="product-price">R$ 780 <small>/ unid.</small></span>
+            <button class="btn-card"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></button>
+          </div>
+        </div>
+      </article>
+
+    </div>
+
+    <div style="text-align:center; padding: 20px 0 60px">
+      <a href="../contato.html" class="btn btn-primary">Solicitar Orçamento</a>
+    </div>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="container">
+    <div class="footer-bottom">
+      <p>© 2025 New Light by Rocca. Todos os direitos reservados.</p>
+      <a href="../index.html" class="btn btn-ghost" style="font-size:0.78rem; padding: 8px 20px;">← Voltar ao início</a>
+    </div>
+  </div>
+</footer>
+
+<script src="../js/main.js"></script>
+<script>
+  document.querySelectorAll('.filter-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+    });
+  });
+</script>
+</body>
+</html>
+

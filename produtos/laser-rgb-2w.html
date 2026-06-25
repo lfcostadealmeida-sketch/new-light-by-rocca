@@ -1,0 +1,91 @@
+﻿<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Laser RGB 2W Analógico — New Light by Rocca</title>
+  <link rel="stylesheet" href="../css/style.css" />
+  <style>
+    .prod-page { padding: calc(var(--nav-h) + 60px) 0 80px; min-height: 100vh; }
+    .prod-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; align-items: start; }
+    .prod-img-wrap { position: sticky; top: calc(var(--nav-h) + 32px); background: radial-gradient(ellipse 80% 80% at 50% 40%, rgba(0,212,255,0.2) 0%, rgba(200,80,192,0.12) 50%, transparent 80%), linear-gradient(160deg, #05050d 0%, #000d0d 100%); border-radius: 24px; border: 1px solid rgba(0,212,255,0.15); aspect-ratio: 4/3; display: flex; align-items: center; justify-content: center; overflow: hidden; position: relative; }
+    .prod-img-wrap svg { width: 52%; opacity: 0.8; color: rgba(0,212,255,0.9); }
+    .prod-img-glow { position: absolute; width: 200px; height: 200px; border-radius: 50%; background: radial-gradient(circle, rgba(0,212,255,0.22) 0%, transparent 70%); animation: prodGlow 3s ease-in-out infinite alternate; }
+    @keyframes prodGlow { from { transform: scale(0.9); opacity: 0.6; } to { transform: scale(1.2); opacity: 1; } }
+    .back-link { display: inline-flex; align-items: center; gap: 8px; margin-bottom: 32px; font-size: 0.75rem; font-weight: 600; letter-spacing: 0.15em; text-transform: uppercase; color: var(--text-muted); transition: color 0.2s; }
+    .back-link:hover { color: var(--neon-cyan); }
+    .back-link svg { width: 16px; height: 16px; }
+    .prod-category { font-size: 0.7rem; font-weight: 700; letter-spacing: 0.2em; text-transform: uppercase; color: var(--neon-cyan); margin-bottom: 12px; }
+    .prod-name { font-family: var(--font-display); font-size: clamp(2.2rem, 5vw, 3.8rem); line-height: 1; letter-spacing: 0.03em; color: var(--text-primary); margin-bottom: 20px; }
+    .prod-desc { font-size: 1rem; color: var(--text-secondary); line-height: 1.7; margin-bottom: 40px; }
+    .specs-title { font-size: 0.7rem; font-weight: 700; letter-spacing: 0.2em; text-transform: uppercase; color: var(--text-muted); margin-bottom: 16px; }
+    .specs-table { width: 100%; border-collapse: collapse; margin-bottom: 40px; }
+    .specs-table tr { border-bottom: 1px solid rgba(255,255,255,0.06); }
+    .specs-table tr:last-child { border-bottom: none; }
+    .specs-table td { padding: 12px 0; font-size: 0.9rem; }
+    .specs-table td:first-child { color: var(--text-muted); font-size: 0.78rem; letter-spacing: 0.05em; text-transform: uppercase; width: 45%; }
+    .specs-table td:last-child { color: var(--text-primary); font-weight: 500; }
+    .btn-saiba { padding: 16px 40px; background: linear-gradient(135deg, var(--neon-purple), var(--neon-cyan)); border-radius: 100px; font-size: 0.85rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: #fff; text-decoration: none; display: inline-block; transition: opacity 0.2s, transform 0.2s; }
+    .btn-saiba:hover { opacity: 0.85; transform: translateY(-2px); }
+    @media (max-width: 768px) { .prod-grid { grid-template-columns: 1fr; gap: 32px; } .prod-img-wrap { position: static; aspect-ratio: 16/9; } }
+  </style>
+</head>
+<body>
+<nav class="nav scrolled">
+  <a href="../index.html" class="nav-logo"><img src="../logo/logo-home.png" alt="New Light by Rocca" /></a>
+  <ul class="nav-links" id="nav-links">
+    <li><a href="iluminacao.html">Iluminação</a></li>
+    <li><a href="paineis-led.html">Painéis LED</a></li>
+    <li><a href="maquina-fumaca.html">Fumaça</a></li>
+    <li><a href="outros.html">Acessórios</a></li>
+    <li><a href="../contato.html" class="btn-nav">Contato</a></li>
+  </ul>
+  <button class="nav-toggle" aria-controls="nav-links" aria-expanded="false"><span></span><span></span><span></span></button>
+</nav>
+<section class="prod-page">
+  <div class="container">
+    <a href="outros.html" class="back-link">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="15 18 9 12 15 6"/></svg>
+      Acessórios
+    </a>
+    <div class="prod-grid">
+      <div class="prod-img-wrap">
+        <div class="prod-img-glow"></div>
+        <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.5">
+          <rect x="20" y="26" width="24" height="16" rx="4"/>
+          <path d="M44 32 L58 20M44 34 L58 44M44 30 L58 30" stroke-linecap="round" stroke-opacity="0.7"/>
+          <line x1="58" y1="20" x2="58" y2="20" stroke-width="3" stroke-linecap="round" stroke="rgba(200,80,192,0.9)"/>
+          <line x1="58" y1="44" x2="58" y2="44" stroke-width="3" stroke-linecap="round" stroke="rgba(0,212,255,0.9)"/>
+          <line x1="58" y1="30" x2="58" y2="30" stroke-width="3" stroke-linecap="round" stroke="rgba(0,255,80,0.9)"/>
+          <circle cx="32" cy="34" r="3" fill="rgba(0,212,255,0.4)" stroke="none"/>
+          <path d="M20 34 L8 34" stroke-linecap="round" stroke-opacity="0.4"/>
+          <circle cx="8" cy="34" r="2" fill="rgba(200,80,192,0.5)" stroke="none"/>
+        </svg>
+      </div>
+      <div class="prod-info">
+        <p class="prod-category">Laser</p>
+        <h1 class="prod-name">Laser RGB<br>2W Analógico</h1>
+        <p class="prod-desc">Laser RGB analógico de 2W com scanners galvo de alta velocidade. Produz efeitos de feixe, animações gráficas e projeções. Controle por ILDA, DMX ou Auto. Ideal para shows e eventos noturnos.</p>
+        <p class="specs-title">Especificações Técnicas</p>
+        <table class="specs-table">
+          <tr><td>Potência total</td><td>2W (R: 800mW, G: 700mW, B: 500mW)</td></tr>
+          <tr><td>Comprimento de onda</td><td>638nm / 520nm / 450nm</td></tr>
+          <tr><td>Velocidade galvo</td><td>30 kpps (ILDA)</td></tr>
+          <tr><td>Ângulo de scan</td><td>±25° (mecânico)</td></tr>
+          <tr><td>Divergência</td><td>< 1,5 mrad</td></tr>
+          <tr><td>Protocolos</td><td>ILDA, DMX-512, Auto, Sound</td></tr>
+          <tr><td>Saída ILDA</td><td>DB-25 padrão</td></tr>
+          <tr><td>Classe</td><td>Laser Classe 4 (IEC 60825-1)</td></tr>
+          <tr><td>Refrigeração</td><td>TEC + ventilação forçada</td></tr>
+          <tr><td>Peso</td><td>5,1 kg</td></tr>
+          <tr><td>Alimentação</td><td>100–240V AC, 50/60Hz</td></tr>
+        </table>
+        <a href="../contato.html" class="btn-saiba">Saiba Mais</a>
+      </div>
+    </div>
+  </div>
+</section>
+<script src="../js/main.js"></script>
+</body>
+</html>
+

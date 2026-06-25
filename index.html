@@ -1,0 +1,643 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>New Light by Rocca — Equipamentos de Iluminação de Palco</title>
+  <meta name="description" content="Especialistas em iluminação de palco, painéis de LED, máquinas de fumaça e efeitos especiais para eventos.">
+  <link rel="stylesheet" href="css/style.css" />
+  <style>
+    /* ── Animated Gradient Background Hero ── */
+
+    .hero-agb {
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+      overflow: hidden;
+      opacity: 0;
+      transform: scale(1.5);
+      animation: agbEntrance 2s cubic-bezier(0.25,0.1,0.25,1) forwards;
+    }
+
+    .hero-agb-inner {
+      position: absolute;
+      inset: 0;
+    }
+
+    @keyframes agbEntrance {
+      to { opacity: 1; transform: scale(1); }
+    }
+
+    /* vignette so logo reads clearly */
+    .hero::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      background: radial-gradient(ellipse 60% 60% at 50% 50%, transparent 10%, rgba(0,0,0,0.5) 100%);
+      pointer-events: none;
+    }
+
+    /* Hero center logo */
+    .hero-center {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+    }
+
+    .hero-logo-large {
+      width: clamp(240px, 70vw, 680px);
+      max-width: 92vw;
+      filter: drop-shadow(0 0 60px rgba(200,80,192,0.7))
+              drop-shadow(0 0 120px rgba(0,212,255,0.4));
+      animation: float 6s ease-in-out infinite;
+    }
+
+    /* Category strip */
+    .cat-strip {
+      background: rgba(200,80,192,0.07);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      padding: 20px 0;
+      overflow: hidden;
+    }
+    .cat-strip-inner {
+      display: flex;
+      gap: 48px;
+      animation: marqueeScroll 18s linear infinite;
+      white-space: nowrap;
+    }
+    .cat-strip-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-family: var(--font-condensed);
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      flex-shrink: 0;
+    }
+    .cat-strip-item .dot {
+      width: 6px; height: 6px;
+      border-radius: 50%;
+      background: var(--neon-purple);
+    }
+    @keyframes marqueeScroll {
+      from { transform: translateX(0); }
+      to   { transform: translateX(-50%); }
+    }
+
+    /* Section divider glow */
+    .glow-divider {
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--neon-purple) 30%, var(--neon-cyan) 70%, transparent);
+      opacity: 0.4;
+    }
+
+    /* Stats row */
+    .stats-row {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1px;
+      background: var(--border);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      margin-top: 60px;
+    }
+    .stat-item {
+      background: var(--bg-dark);
+      padding: 32px 24px;
+      text-align: center;
+    }
+    .stat-num {
+      font-family: var(--font-display);
+      font-size: 2.8rem;
+      letter-spacing: 0.02em;
+      background: var(--grad-text);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      display: block;
+      line-height: 1;
+    }
+    .stat-lbl {
+      font-family: var(--font-condensed);
+      font-size: 0.72rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-top: 8px;
+      display: block;
+    }
+
+    @media (max-width: 768px) {
+      .stats-row { grid-template-columns: repeat(2, 1fr); }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ============ NAV ============ -->
+<nav class="nav" role="navigation" aria-label="Menu principal">
+  <a href="index.html" class="nav-logo" aria-label="New Light by Rocca — Home">
+    <img src="logo/logo-home.png" alt="New Light by Rocca" />
+  </a>
+  <ul class="nav-links" id="nav-links">
+    <li><a href="produtos/iluminacao.html" class="btn-nav">Produtos</a></li>
+    <li><a href="contato.html" class="btn-nav">Contato</a></li>
+  </ul>
+  <button class="nav-toggle" aria-controls="nav-links" aria-expanded="false" aria-label="Abrir menu">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<!-- ============ HERO ============ -->
+<section class="hero" aria-label="Hero">
+
+  <!-- Animated Gradient Background -->
+  <div class="hero-agb" aria-hidden="true">
+    <div class="hero-agb-inner" id="hero-agb-inner"></div>
+  </div>
+
+  <!-- Hero content -->
+  <div class="hero-center">
+    <img class="hero-logo-large" src="hero/image-removebg-preview.png" alt="New Light by Rocca" />
+    <div class="gooey-tagline">
+      <svg class="gooey-filter-svg" aria-hidden="true" focusable="false">
+        <defs>
+          <filter id="gooey-threshold">
+            <feColorMatrix in="SourceGraphic" type="matrix"
+              values="1 0 0 0 0
+                      0 1 0 0 0
+                      0 0 1 0 0
+                      0 0 0 255 -140"/>
+          </filter>
+        </defs>
+      </svg>
+      <div class="gooey-morph-container">
+        <span class="gooey-text1"></span>
+        <span class="gooey-text2"></span>
+      </div>
+    </div>
+  </div>
+
+</section>
+
+
+<!-- ============ CARD 2 — ILUMINAÇÃO ============ -->
+<section class="carousel-section section" id="iluminacao">
+  <canvas id="aura-canvas" aria-hidden="true"></canvas>
+  <div class="container">
+    <div class="section-header section-header--center reveal">
+      <span class="section-label">01 / Destaque</span>
+      <h2 class="section-title">Iluminação</h2>
+    </div>
+
+    <div class="carousel-wrapper reveal reveal-delay-1">
+      <div class="carousel-track">
+
+        <article class="product-card" onclick="location.href='produtos/beam-quartz-300.html'">
+          <div class="product-card-img" style="background:radial-gradient(ellipse 80% 80% at 50% 50%, rgba(200,80,192,0.1) 0%, transparent 70%);">
+            <img src="equipamentos/beam-2.jpg" alt="Beam Quartz 300" class="product-img" loading="lazy">
+            <button class="btn-heart" aria-label="Favoritar" onclick="event.stopPropagation()">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z"/></svg>
+            </button>
+          </div>
+          <div class="product-card-body">
+            <p class="product-card-category">Moving Head Beam</p>
+            <h3 class="product-card-name">Beam Quartz 300</h3>
+            <div class="product-card-footer">
+              <span class="product-price"></span>
+              <button class="btn-card" aria-label="Orçamento" onclick="event.stopPropagation();location.href='contato.html'">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 01-8 0"/></svg>
+              </button>
+            </div>
+          </div>
+        </article>
+
+        <article class="product-card" onclick="location.href='produtos/beam-orion-14r.html'">
+          <div class="product-card-img">
+            <img src="equipamentos/beam-14r-orion.png" alt="Beam Orion 14R" class="product-img" loading="lazy">
+            <button class="btn-heart" aria-label="Favoritar" onclick="event.stopPropagation()">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z"/></svg>
+            </button>
+          </div>
+          <div class="product-card-body">
+            <p class="product-card-category">Moving Head Beam</p>
+            <h3 class="product-card-name">Beam Orion 14R</h3>
+            <div class="product-card-footer">
+              <span class="product-price"></span>
+              <button class="btn-card" aria-label="Orçamento" onclick="event.stopPropagation();location.href='contato.html'">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 01-8 0"/></svg>
+              </button>
+            </div>
+          </div>
+        </article>
+
+        <article class="product-card" onclick="location.href='produtos/spot-iron-600-cmy.html'">
+          <div class="product-card-img">
+            <img src="equipamentos/spot-1.jpg" alt="Spot Iron 600 CMY" class="product-img" loading="lazy">
+            <button class="btn-heart" aria-label="Favoritar" onclick="event.stopPropagation()">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z"/></svg>
+            </button>
+          </div>
+          <div class="product-card-body">
+            <p class="product-card-category">Moving Head Spot</p>
+            <h3 class="product-card-name">Spot Iron 600 CMY</h3>
+            <div class="product-card-footer">
+              <span class="product-price"></span>
+              <button class="btn-card" aria-label="Orçamento" onclick="event.stopPropagation();location.href='contato.html'">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 01-8 0"/></svg>
+              </button>
+            </div>
+          </div>
+        </article>
+
+      </div>
+    </div>
+
+    <div class="carousel-dots"></div>
+    <div class="carousel-footer">
+      <a href="produtos/iluminacao.html" class="stardust-btn"><div class="stardust-wrap"><p class="stardust-p"><span class="stardust-star1">✧</span><span class="stardust-star2">✦</span>Ver Todos</p></div></a>
+    </div>
+  </div>
+</section>
+
+<div class="glow-divider"></div>
+
+<!-- ============ CARD 3 — PAINÉIS DE LED ============ -->
+<section class="carousel-section section" id="paineis-led">
+  <div id="led-bars" aria-hidden="true"></div>
+  <div class="container">
+    <div class="section-header section-header--center reveal">
+      <span class="section-label">02 / Categoria</span>
+      <h2 class="section-title">Painéis de LED</h2>
+    </div>
+
+    <div class="carousel-wrapper reveal reveal-delay-1">
+      <div class="carousel-track">
+
+        <article class="product-card" onclick="location.href='produtos/painel-p3-outdoor-curvo.html'" style="cursor:pointer;">
+          <div class="product-card-img">
+            <img src="equipamentos/painel-led-1.jpg" alt="Painel LED P3.91 Outdoor Curvo" style="width:100%;height:100%;object-fit:cover;">
+            <span class="badge">Outdoor</span>
+          </div>
+          <div class="product-card-body">
+            <p class="product-card-category">Painel LED</p>
+            <h3 class="product-card-name">Painel P3.91 Outdoor Curvo</h3>
+            <div class="product-card-footer">
+              <button class="btn-card" aria-label="Ver produto" onclick="event.stopPropagation();location.href='contato.html'">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+              </button>
+            </div>
+          </div>
+        </article>
+
+        <article class="product-card" onclick="location.href='produtos/painel-p3-outdoor-translucido.html'" style="cursor:pointer;">
+          <div class="product-card-img">
+            <img src="equipamentos/painel-led-2.jpg" alt="Painel LED P3.91 Outdoor Translúcido" style="width:100%;height:100%;object-fit:cover;">
+            <span class="badge">Translúcido</span>
+          </div>
+          <div class="product-card-body">
+            <p class="product-card-category">Painel LED</p>
+            <h3 class="product-card-name">Painel P3.91 Outdoor Translúcido</h3>
+            <div class="product-card-footer">
+              <button class="btn-card" aria-label="Ver produto" onclick="event.stopPropagation();location.href='contato.html'">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+              </button>
+            </div>
+          </div>
+        </article>
+
+        <article class="product-card" onclick="location.href='produtos/painel-p3-outdoor-quina.html'" style="cursor:pointer;">
+          <div class="product-card-img">
+            <img src="equipamentos/painel-3.jpg" alt="Painel LED P3.91 Outdoor Quina 90°" style="width:100%;height:100%;object-fit:cover;">
+            <span class="badge">Quina 90°</span>
+          </div>
+          <div class="product-card-body">
+            <p class="product-card-category">Painel LED</p>
+            <h3 class="product-card-name">Painel P3.91 Outdoor Quina</h3>
+            <div class="product-card-footer">
+              <button class="btn-card" aria-label="Ver produto" onclick="event.stopPropagation();location.href='contato.html'">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+              </button>
+            </div>
+          </div>
+        </article>
+
+      </div>
+    </div>
+
+    <div class="carousel-dots"></div>
+    <div class="carousel-footer">
+      <a href="produtos/paineis-led.html" class="stardust-btn"><div class="stardust-wrap"><p class="stardust-p"><span class="stardust-star1">✧</span><span class="stardust-star2">✦</span>Ver Todos</p></div></a>
+    </div>
+  </div>
+</section>
+
+<div class="glow-divider"></div>
+
+<!-- ============ CARD 4 — MÁQUINA DE FUMAÇA ============ -->
+<section class="carousel-section section" id="maquina-fumaca">
+  <canvas id="smoke-canvas" aria-hidden="true"></canvas>
+  <div class="container">
+    <div class="section-header section-header--center reveal">
+      <span class="section-label">03 / Categoria</span>
+      <h2 class="section-title">Máquina de Fumaça</h2>
+    </div>
+
+    <div class="carousel-wrapper reveal reveal-delay-1">
+      <div class="carousel-track">
+
+        <article class="product-card" onclick="location.href='produtos/smoke-3000.html'" style="cursor:pointer;">
+          <div class="product-card-img">
+            <img src="equipamentos/maquina-de-fumaca-2.jpg" alt="Smoke 3000" style="width:100%;height:100%;object-fit:cover;">
+            <span class="badge">Display Digital</span>
+          </div>
+          <div class="product-card-body">
+            <p class="product-card-category">Fog Machine</p>
+            <h3 class="product-card-name">Smoke 3000</h3>
+            <div class="product-card-footer">
+              <button class="btn-card" aria-label="Ver produto" onclick="event.stopPropagation();location.href='contato.html'">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+              </button>
+            </div>
+          </div>
+        </article>
+
+        <article class="product-card" onclick="location.href='produtos/smoke-1500.html'" style="cursor:pointer;">
+          <div class="product-card-img">
+            <img src="equipamentos/maquina-de-fumaca-1.jpg" alt="Smoke 1500" style="width:100%;height:100%;object-fit:cover;">
+            <span class="badge">Fluido Rocca</span>
+          </div>
+          <div class="product-card-body">
+            <p class="product-card-category">Fog Machine</p>
+            <h3 class="product-card-name">Smoke 1500</h3>
+            <div class="product-card-footer">
+              <button class="btn-card" aria-label="Ver produto" onclick="event.stopPropagation();location.href='contato.html'">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+              </button>
+            </div>
+          </div>
+        </article>
+
+        <article class="product-card" onclick="location.href='produtos/turbo-fan.html'" style="cursor:pointer;">
+          <div class="product-card-img">
+            <img src="equipamentos/fan-1.jpg" alt="Ventilador Turbo Fan" style="width:100%;height:100%;object-fit:cover;">
+            <span class="badge">DMX</span>
+          </div>
+          <div class="product-card-body">
+            <p class="product-card-category">Ventilador</p>
+            <h3 class="product-card-name">Ventilador Turbo Fan</h3>
+            <div class="product-card-footer">
+              <button class="btn-card" aria-label="Ver produto" onclick="event.stopPropagation();location.href='contato.html'">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+              </button>
+            </div>
+          </div>
+        </article>
+
+      </div>
+    </div>
+
+    <div class="carousel-dots"></div>
+    <div class="carousel-footer">
+      <a href="produtos/maquina-fumaca.html" class="stardust-btn"><div class="stardust-wrap"><p class="stardust-p"><span class="stardust-star1">✧</span><span class="stardust-star2">✦</span>Ver Todos</p></div></a>
+    </div>
+  </div>
+</section>
+
+<div class="glow-divider"></div>
+
+<!-- ============ CARD 5 — OUTROS ============ -->
+<section class="carousel-section section" id="outros">
+  <canvas id="outros-canvas" aria-hidden="true"></canvas>
+  <div class="container">
+    <div class="section-header section-header--center reveal">
+      <span class="section-label">04 / Categoria</span>
+      <h2 class="section-title">Acessórios</h2>
+    </div>
+
+    <div class="carousel-wrapper reveal reveal-delay-1">
+      <div class="carousel-track">
+
+        <article class="product-card" onclick="location.href='produtos/gancho-retratil.html'" style="cursor:pointer;">
+          <div class="product-card-img">
+            <img src="equipamentos/acessorio-1.jpg" alt="Gancho Retrátil" style="width:100%;height:100%;object-fit:cover;">
+          </div>
+          <div class="product-card-body">
+            <p class="product-card-category">Acessório</p>
+            <h3 class="product-card-name">Gancho Retrátil</h3>
+            <div class="product-card-footer">
+              <button class="btn-card" aria-label="Ver produto" onclick="event.stopPropagation();location.href='contato.html'">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+              </button>
+            </div>
+          </div>
+        </article>
+
+        <article class="product-card" onclick="location.href='produtos/gancho-retratil.html'" style="cursor:pointer;">
+          <div class="product-card-img">
+            <img src="equipamentos/acessorio-1.jpg" alt="Gancho Retrátil" style="width:100%;height:100%;object-fit:cover;">
+          </div>
+          <div class="product-card-body">
+            <p class="product-card-category">Acessório</p>
+            <h3 class="product-card-name">Gancho Retrátil</h3>
+            <div class="product-card-footer">
+              <button class="btn-card" aria-label="Ver produto" onclick="event.stopPropagation();location.href='contato.html'">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+              </button>
+            </div>
+          </div>
+        </article>
+
+        <article class="product-card" onclick="location.href='produtos/gancho-retratil.html'" style="cursor:pointer;">
+          <div class="product-card-img">
+            <img src="equipamentos/acessorio-1.jpg" alt="Gancho Retrátil" style="width:100%;height:100%;object-fit:cover;">
+          </div>
+          <div class="product-card-body">
+            <p class="product-card-category">Acessório</p>
+            <h3 class="product-card-name">Gancho Retrátil</h3>
+            <div class="product-card-footer">
+              <button class="btn-card" aria-label="Ver produto" onclick="event.stopPropagation();location.href='contato.html'">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+              </button>
+            </div>
+          </div>
+        </article>
+
+      </div>
+    </div>
+
+    <div class="carousel-dots"></div>
+    <div class="carousel-footer">
+      <a href="produtos/outros.html" class="stardust-btn"><div class="stardust-wrap"><p class="stardust-p"><span class="stardust-star1">✧</span><span class="stardust-star2">✦</span>Ver Todos</p></div></a>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CONTATO ============ -->
+<section class="contact-section section" id="contato">
+  <div class="lamp-bg" id="contact-lamp">
+    <div class="lamp-scene">
+      <div class="lamp-left-cone">
+        <div class="lamp-mask-bottom"></div>
+        <div class="lamp-mask-left"></div>
+      </div>
+      <div class="lamp-right-cone">
+        <div class="lamp-mask-right"></div>
+        <div class="lamp-mask-bottom"></div>
+      </div>
+      <div class="lamp-blur-mid"></div>
+      <div class="lamp-orb"></div>
+      <div class="lamp-glow"></div>
+      <div class="lamp-line"></div>
+      <div class="lamp-top-cover"></div>
+    </div>
+  </div>
+  <div class="container">
+    <div class="contact-grid">
+      <div class="contact-left reveal">
+        <span class="section-label">Entre em Contato</span>
+        <h2 class="contact-tagline">
+          VAMOS<br>
+          <span class="grad-text">ILUMINAR</span><br>
+          SEU EVENTO
+        </h2>
+        <p class="contact-desc">
+          Equipamentos feito por um iluminador para outros iluminadores.
+        </p>
+        <ul class="contact-info-list">
+          <li class="contact-info-item">
+            <span class="contact-info-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.78 19.79 19.79 0 01.22 1.1 2 2 0 012.18 0h3a2 2 0 012 1.72 12.84 12.84 0 00.7 2.81 2 2 0 01-.45 2.11L6.91 7.91a16 16 0 006.72 6.72l1.27-1.27a2 2 0 012.11-.45 12.84 12.84 0 002.81.7A2 2 0 0122 16.92z"/></svg>
+            </span>
+            <div>
+              <p class="contact-info-label">Telefone / WhatsApp</p>
+              <p class="contact-info-value">(48) 99984-5061</p>
+            </div>
+          </li>
+          <li class="contact-info-item">
+            <span class="contact-info-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+            </span>
+            <div>
+              <p class="contact-info-label">E-mail</p>
+              <p class="contact-info-value">contato@newlightrocca.com.br</p>
+            </div>
+          </li>
+        </ul>
+      </div>
+
+      <div class="contact-right reveal reveal-delay-2">
+        <form class="contact-form contact-form-el" novalidate>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="nome">Nome</label>
+              <input type="text" id="nome" name="nome" placeholder="Seu nome" required />
+            </div>
+            <div class="form-group">
+              <label for="email">E-mail</label>
+              <input type="email" id="email" name="email" placeholder="seu@email.com" required />
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="assunto">Assunto</label>
+            <select id="assunto" name="assunto">
+              <option value="">Selecione...</option>
+              <option>Orçamento de equipamentos</option>
+              <option>Suporte técnico</option>
+              <option>Parceria comercial</option>
+              <option>Outro</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="mensagem">Mensagem</label>
+            <textarea id="mensagem" name="mensagem" placeholder="Descreva seu projeto ou dúvida..."></textarea>
+          </div>
+          <button type="submit" class="btn btn-primary form-submit">Enviar Mensagem →</button>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FOOTER ============ -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <img src="hero/image-removebg-preview.png" alt="New Light by Rocca" />
+        <p>Especialistas em iluminação profissional de palco, efeitos especiais e painéis de LED. Soluções completas para eventos de todos os portes.</p>
+        <div class="footer-socials">
+          <a href="#" class="footer-social" aria-label="Instagram">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1112.63 8 4 4 0 0116 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+          </a>
+        </div>
+      </div>
+
+      <div class="footer-col">
+        <h4>Produtos</h4>
+        <ul>
+          <li><a href="produtos/iluminacao.html">Iluminação</a></li>
+          <li><a href="produtos/paineis-led.html">Painéis de LED</a></li>
+          <li><a href="produtos/maquina-fumaca.html">Máquina de Fumaça</a></li>
+          <li><a href="produtos/outros.html">Acessórios</a></li>
+        </ul>
+      </div>
+
+    </div>
+
+    <div class="footer-bottom">
+      <p>© 2025 New Light by Rocca. Todos os direitos reservados.</p>
+      <p style="color: var(--text-muted); font-size: 0.78rem;">Feito com ✦ para o show perfeito</p>
+    </div>
+  </div>
+</footer>
+
+<script src="js/main.js"></script>
+<script src="js/aura.js"></script>
+<script src="js/radial.js"></script>
+<script src="js/smoke.js"></script>
+<script src="js/morphing.js"></script>
+<script>
+// ── Animated Gradient Background Hero (ported from AnimatedGradientBackground) ──
+(function () {
+  const el = document.getElementById('hero-agb-inner');
+  if (!el) return;
+
+  // Centro acima do viewport: brilhante no centro (topo), preto nas bordas (baixo)
+  const COLORS = ['#C850C0', '#9B06AD', '#00D4FF', '#3D0870', '#0d0020', '#000000', '#000000'];
+  const STOPS  = [0, 20, 38, 58, 75, 90, 100];
+  const START  = 110;
+  const RANGE  = 4;
+  const SPEED  = 0.015;
+  const TOP_OFFSET = 0;
+
+  let width = START;
+  let dir   = 1;
+
+  const stopsStr = () =>
+    STOPS.map((s, i) => `${COLORS[i]} ${s}%`).join(', ');
+
+  (function tick() {
+    width += dir * SPEED;
+    if (width >= START + RANGE) dir = -1;
+    if (width <= START - RANGE) dir =  1;
+
+    el.style.background =
+      `radial-gradient(${width}% ${width + TOP_OFFSET}% at 50% -25%, ${stopsStr()})`;
+
+    requestAnimationFrame(tick);
+  })();
+})();
+</script>
+</body>
+</html>
+

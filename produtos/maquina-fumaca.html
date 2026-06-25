@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Máquina de Fumaça — New Light by Rocca</title>
+  <link rel="stylesheet" href="../css/style.css" />
+  <style>
+    .page-hero { min-height: 340px; display: flex; align-items: flex-end; padding: calc(var(--nav-h) + 40px) 0 60px; position: relative; overflow: hidden; }
+    .page-hero-bg { position: absolute; inset: 0; background: radial-gradient(ellipse 70% 70% at 50% 60%, rgba(200,80,192,0.15) 0%, transparent 70%), linear-gradient(160deg, #05050d 0%, #0d0510 100%); }
+    .page-hero-line { position: absolute; bottom: 0; left: 0; right: 0; height: 1px; background: linear-gradient(90deg, transparent, var(--neon-purple) 50%, transparent); opacity: 0.5; }
+    .page-hero-content { position: relative; z-index: 1; }
+    .back-link { display: inline-flex; align-items: center; gap: 8px; font-family: var(--font-condensed); font-size: 0.75rem; font-weight: 600; letter-spacing: 0.15em; text-transform: uppercase; color: var(--text-muted); margin-bottom: 20px; transition: color 0.2s; }
+    .back-link:hover { color: var(--neon-cyan); }
+    .back-link svg { width: 16px; height: 16px; }
+    .page-hero h1 { font-family: var(--font-display); font-size: clamp(2.5rem, 7vw, 5.5rem); line-height: 0.9; letter-spacing: 0.04em; background: var(--grad-text); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+    .page-hero p { font-size: 1rem; color: var(--text-secondary); max-width: 480px; margin-top: 16px; line-height: 1.6; }
+    .spec-table { width: 100%; border-collapse: collapse; margin-top: 8px; }
+    .spec-table td { padding: 6px 0; font-size: 0.82rem; border-bottom: 1px solid var(--border); color: var(--text-secondary); }
+    .spec-table td:first-child { color: var(--text-muted); font-family: var(--font-condensed); letter-spacing: 0.08em; text-transform: uppercase; font-size: 0.7rem; width: 45%; }
+  </style>
+</head>
+<body>
+
+<nav class="nav scrolled">
+  <a href="../index.html" class="nav-logo">
+    <img src="../logo/logo-home.png" alt="New Light by Rocca" />
+  </a>
+  <ul class="nav-links" id="nav-links">
+    <li><a href="iluminacao.html">Iluminação</a></li>
+    <li><a href="paineis-led.html">Painéis LED</a></li>
+    <li><a href="../index.html#maquina-fumaca" style="color:var(--neon-cyan)">Fumaça</a></li>
+    <li><a href="outros.html">Acessórios</a></li>
+    <li><a href="../contato.html" class="btn-nav">Contato</a></li>
+  </ul>
+  <button class="nav-toggle" aria-controls="nav-links" aria-expanded="false">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<section class="page-hero">
+  <div class="page-hero-bg"></div>
+  <div class="page-hero-line"></div>
+  <div class="container page-hero-content">
+    <a href="../index.html" class="back-link">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="15 18 9 12 15 6"/></svg>
+      Voltar
+    </a>
+    <h1>Máquina de<br>Fumaça</h1>
+    <p>Fog machines, low fog, hazer, canhões de CO₂ e neblina. Efeitos atmosféricos profissionais para qualquer tipo de evento.</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+
+    <div class="filter-bar reveal">
+      <button class="filter-btn active">Todos</button>
+      <button class="filter-btn">Fog Machine</button>
+      <button class="filter-btn">Low Fog</button>
+      <button class="filter-btn">CO₂</button>
+      <button class="filter-btn">Hazer</button>
+    </div>
+
+    <div class="products-grid">
+
+      <article class="product-card reveal" id="smoke-1500" onclick="location.href='smoke-1500.html'" style="cursor:pointer;">
+        <div class="product-card-img" style="background:radial-gradient(ellipse 80% 80% at 50% 50%, rgba(200,80,192,0.12) 0%, transparent 70%);">
+          <img src="../equipamentos/maquina-de-fumaca-1.jpg" alt="Smoke 1500" style="width:100%;height:100%;object-fit:cover;">
+          <span class="badge">Fluido Rocca</span>
+        </div>
+        <div class="product-card-body">
+          <p class="product-card-category">Fog Machine</p>
+          <h3 class="product-card-name">Smoke 1500</h3>
+          <p class="product-card-desc">1500W com aquecimento rápido, fluido exclusivo Rocca, controle via DMX e endereçamento por DIP switch. Carenagem prata.</p>
+          <table class="spec-table">
+            <tr><td>Potência</td><td>1500W</td></tr>
+            <tr><td>Fluido</td><td>Rocca Smoke (exclusivo)</td></tr>
+            <tr><td>Controle</td><td>DMX / DIP switch</td></tr>
+          </table>
+          <div class="product-card-footer" style="margin-top:16px">
+            <button class="btn-card" onclick="event.stopPropagation();location.href='../contato.html'">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+            </button>
+          </div>
+        </div>
+      </article>
+
+      <article class="product-card reveal reveal-delay-1" id="turbo-fan" onclick="location.href='turbo-fan.html'" style="cursor:pointer;">
+        <div class="product-card-img" style="background:radial-gradient(ellipse 80% 80% at 50% 50%, rgba(0,212,255,0.1) 0%, transparent 70%);">
+          <img src="../equipamentos/fan-1.jpg" alt="Ventilador Turbo Fan" style="width:100%;height:100%;object-fit:cover;">
+          <span class="badge">DMX</span>
+        </div>
+        <div class="product-card-body">
+          <p class="product-card-category">Ventilador</p>
+          <h3 class="product-card-name">Ventilador Turbo Fan</h3>
+          <p class="product-card-desc">Ventilador DMX com estrutura em ferro reforçado, 2 canais DMX (on-off / speed), controle manual ou DMX512 e ângulo de inclinação de 150°.</p>
+          <table class="spec-table">
+            <tr><td>Controle</td><td>Manual / DMX512</td></tr>
+            <tr><td>Canais DMX</td><td>2 (on-off / speed)</td></tr>
+            <tr><td>Ângulo</td><td>150° de inclinação</td></tr>
+          </table>
+          <div class="product-card-footer" style="margin-top:16px">
+            <button class="btn-card" onclick="event.stopPropagation();location.href='../contato.html'">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+            </button>
+          </div>
+        </div>
+      </article>
+
+      <article class="product-card reveal reveal-delay-2" id="smoke-3000" onclick="location.href='smoke-3000.html'" style="cursor:pointer;">
+        <div class="product-card-img" style="background:radial-gradient(ellipse 80% 80% at 50% 50%, rgba(0,212,255,0.1) 0%, transparent 70%);">
+          <img src="../equipamentos/maquina-de-fumaca-2.jpg" alt="Smoke 3000" style="width:100%;height:100%;object-fit:cover;">
+          <span class="badge">Display Digital</span>
+        </div>
+        <div class="product-card-body">
+          <p class="product-card-category">Fog Machine</p>
+          <h3 class="product-card-name">Smoke 3000</h3>
+          <p class="product-card-desc">3000W com display digital, controle manual, timer digital e DMX. Fluido exclusivo Rocca Smoke e carenagem preta.</p>
+          <table class="spec-table">
+            <tr><td>Potência</td><td>3000W</td></tr>
+            <tr><td>Fluido</td><td>Rocca Smoke (exclusivo)</td></tr>
+            <tr><td>Controle</td><td>Manual / Timer / DMX</td></tr>
+          </table>
+          <div class="product-card-footer" style="margin-top:16px">
+            <button class="btn-card" onclick="event.stopPropagation();location.href='../contato.html'">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+            </button>
+          </div>
+        </div>
+      </article>
+
+      <article class="product-card reveal">
+        <div class="product-card-img">
+          <div class="img-placeholder">
+            <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.5">
+              <ellipse cx="32" cy="38" rx="20" ry="14"/>
+              <path d="M20 32 Q26 24 32 28 Q38 32 44 24"/>
+              <path d="M16 38 Q24 28 32 34 Q40 40 48 30" stroke-dasharray="2" stroke="rgba(255,255,255,0.3)"/>
+              <circle cx="32" cy="20" r="6"/>
+              <path d="M32 26v6"/>
+            </svg>
+            <span>Hazer Profissional</span>
+          </div>
+          <span class="badge">Hazer</span>
+        </div>
+        <div class="product-card-body">
+          <p class="product-card-category">Hazer</p>
+          <h3 class="product-card-name">Hazer Profissional DMX</h3>
+          <p class="product-card-desc">Produz névoa fina e uniforme para valorizar feixes de luz. Saída contínua e silenciosa.</p>
+          <table class="spec-table">
+            <tr><td>Saída</td><td>Névoa ultra-fina</td></tr>
+            <tr><td>Fluido</td><td>Base água</td></tr>
+            <tr><td>Controle</td><td>DMX 3 canais</td></tr>
+          </table>
+          <div class="product-card-footer" style="margin-top:16px">
+            <span class="product-price">R$ 1.450 <small>/ unid.</small></span>
+            <button class="btn-card"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></button>
+          </div>
+        </div>
+      </article>
+
+      <article class="product-card reveal reveal-delay-1">
+        <div class="product-card-img">
+          <div class="img-placeholder">
+            <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.5">
+              <path d="M16 52 L24 20 L40 20 L48 52Z"/>
+              <path d="M24 20 Q32 10 40 20"/>
+              <path d="M20 36 Q32 28 44 36" stroke-dasharray="2" stroke="rgba(0,212,255,0.5)"/>
+              <path d="M18 44 Q32 34 46 44" stroke-dasharray="2" stroke="rgba(0,212,255,0.3)"/>
+            </svg>
+            <span>Fluido para Fumaça 5L</span>
+          </div>
+        </div>
+        <div class="product-card-body">
+          <p class="product-card-category">Acessório</p>
+          <h3 class="product-card-name">Fluido para Fumaça 5L</h3>
+          <p class="product-card-desc">Fluido concentrado base água, compatível com todas as fog machines. Sem odor e atóxico.</p>
+          <table class="spec-table">
+            <tr><td>Volume</td><td>5 litros</td></tr>
+            <tr><td>Base</td><td>Água destilada</td></tr>
+            <tr><td>Rendimento</td><td>~15h contínuas</td></tr>
+          </table>
+          <div class="product-card-footer" style="margin-top:16px">
+            <span class="product-price">R$ 85 <small>/ galão</small></span>
+            <button class="btn-card"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></button>
+          </div>
+        </div>
+      </article>
+
+      <article class="product-card reveal reveal-delay-2">
+        <div class="product-card-img">
+          <div class="img-placeholder">
+            <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.5">
+              <rect x="12" y="24" width="40" height="28" rx="3"/>
+              <rect x="18" y="30" width="12" height="10" rx="1" fill="rgba(200,80,192,0.2)"/>
+              <rect x="34" y="30" width="12" height="10" rx="1" fill="rgba(0,212,255,0.2)"/>
+              <path d="M20 24V18M44 24V18" stroke-width="1.5"/>
+              <path d="M16 18h32" stroke-width="2"/>
+            </svg>
+            <span>Fog Timer DMX</span>
+          </div>
+        </div>
+        <div class="product-card-body">
+          <p class="product-card-category">Controlador</p>
+          <h3 class="product-card-name">Controlador Timer DMX Duplo</h3>
+          <p class="product-card-desc">Controla 2 fog machines simultaneamente. Programação de intervalo, duração e DMX remoto.</p>
+          <table class="spec-table">
+            <tr><td>Canais</td><td>2 saídas</td></tr>
+            <tr><td>Timer</td><td>1s – 60min</td></tr>
+            <tr><td>Protocolo</td><td>DMX512</td></tr>
+          </table>
+          <div class="product-card-footer" style="margin-top:16px">
+            <span class="product-price">R$ 340 <small>/ unid.</small></span>
+            <button class="btn-card"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></button>
+          </div>
+        </div>
+      </article>
+
+    </div>
+
+    <div style="text-align:center; padding: 20px 0 60px">
+      <a href="../contato.html" class="btn btn-primary">Solicitar Orçamento</a>
+    </div>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="container">
+    <div class="footer-bottom">
+      <p>© 2025 New Light by Rocca. Todos os direitos reservados.</p>
+      <a href="../index.html" class="btn btn-ghost" style="font-size:0.78rem; padding: 8px 20px;">← Voltar ao início</a>
+    </div>
+  </div>
+</footer>
+
+<script src="../js/main.js"></script>
+<script>
+  document.querySelectorAll('.filter-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+    });
+  });
+</script>
+</body>
+</html>
+

@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Iluminação de Palco — New Light by Rocca</title>
+  <link rel="stylesheet" href="../css/style.css" />
+  <style>
+    .page-hero {
+      min-height: 340px;
+      display: flex;
+      align-items: flex-end;
+      padding: calc(var(--nav-h) + 40px) 0 60px;
+      position: relative;
+      overflow: hidden;
+    }
+    .page-hero-bg {
+      position: absolute; inset: 0;
+      background: radial-gradient(ellipse 80% 80% at 30% 50%, rgba(200,80,192,0.18) 0%, transparent 70%),
+                  radial-gradient(ellipse 60% 60% at 80% 20%, rgba(0,212,255,0.12) 0%, transparent 60%),
+                  linear-gradient(160deg, #05050d 0%, #0c0820 100%);
+    }
+    .page-hero-line {
+      position: absolute;
+      bottom: 0; left: 0; right: 0;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--neon-purple) 30%, var(--neon-cyan) 70%, transparent);
+      opacity: 0.4;
+    }
+    .page-hero-content { position: relative; z-index: 1; }
+    .back-link {
+      display: inline-flex; align-items: center; gap: 8px;
+      font-family: var(--font-condensed); font-size: 0.75rem;
+      font-weight: 600; letter-spacing: 0.15em; text-transform: uppercase;
+      color: var(--text-muted); margin-bottom: 20px;
+      transition: color 0.2s;
+    }
+    .back-link:hover { color: var(--neon-cyan); }
+    .back-link svg { width: 16px; height: 16px; }
+    .page-hero h1 {
+      font-family: var(--font-display);
+      font-size: clamp(3rem, 8vw, 6rem);
+      line-height: 0.9; letter-spacing: 0.04em;
+      background: var(--grad-text);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+    }
+    .page-hero p {
+      font-size: 1rem; color: var(--text-secondary);
+      max-width: 480px; margin-top: 16px; line-height: 1.6;
+    }
+  </style>
+</head>
+<body>
+
+<nav class="nav scrolled">
+  <a href="../index.html" class="nav-logo">
+    <img src="../logo/logo-home.png" alt="New Light by Rocca" />
+  </a>
+  <ul class="nav-links" id="nav-links">
+    <li><a href="../index.html#iluminacao" style="color:var(--neon-cyan)">Iluminação</a></li>
+    <li><a href="paineis-led.html">Painéis LED</a></li>
+    <li><a href="maquina-fumaca.html">Fumaça</a></li>
+    <li><a href="outros.html">Acessórios</a></li>
+    <li><a href="../contato.html" class="btn-nav">Contato</a></li>
+  </ul>
+  <button class="nav-toggle" aria-controls="nav-links" aria-expanded="false">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<section class="page-hero">
+  <div class="page-hero-bg"></div>
+  <div class="page-hero-line"></div>
+  <div class="container page-hero-content">
+    <a href="../index.html" class="back-link">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="15 18 9 12 15 6"/></svg>
+      Voltar
+    </a>
+    <h1>Iluminação</h1>
+    <p>Moving heads, refletores PAR, strobes, scanners e muito mais. Equipamentos profissionais para shows de todos os portes.</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+
+    <div class="filter-bar reveal">
+      <button class="filter-btn active">Todos</button>
+      <button class="filter-btn">Moving Head</button>
+      <button class="filter-btn">Refletor PAR</button>
+      <button class="filter-btn">Strobe</button>
+      <button class="filter-btn">Efeitos</button>
+      <button class="filter-btn">Scanner</button>
+    </div>
+
+    <div class="products-grid">
+
+      <article class="product-card reveal" id="beam-quartz-300" onclick="location.href='beam-quartz-300.html'" style="cursor:pointer;">
+        <div class="product-card-img" style="background:radial-gradient(ellipse 80% 80% at 50% 50%, rgba(200,80,192,0.12) 0%, transparent 70%);">
+          <img src="../equipamentos/beam-2.jpg" alt="Beam Quartz 300" style="width:100%;height:100%;object-fit:cover;">
+        </div>
+        <div class="product-card-body">
+          <p class="product-card-category">Moving Head Beam</p>
+          <h3 class="product-card-name">Beam Quartz 300</h3>
+          <p class="product-card-desc">19x LED 15W RGBW, zoom 30–105°, modo Aura, RDM. Versátil e silencioso para qualquer porte de show.</p>
+          <div class="product-card-footer">
+            <button class="btn-card" onclick="event.stopPropagation();location.href='../contato.html'">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+            </button>
+          </div>
+        </div>
+      </article>
+
+      <article class="product-card reveal reveal-delay-1" id="beam-orion-14r" onclick="location.href='beam-orion-14r.html'" style="cursor:pointer;">
+        <div class="product-card-img" style="background:radial-gradient(ellipse 80% 80% at 50% 50%, rgba(200,80,192,0.12) 0%, transparent 70%);">
+          <img src="../equipamentos/beam-14r-orion.png" alt="Beam Orion 14R" style="width:100%;height:100%;object-fit:contain;padding:16px;">
+          <span class="badge">Destaque</span>
+        </div>
+        <div class="product-card-body">
+          <p class="product-card-category">Moving Head Beam</p>
+          <h3 class="product-card-name">Beam Orion 14R</h3>
+          <p class="product-card-desc">Lâmpada Philips 14R 280W, 13 cores, prismas 8 e 16 facetas, foco motorizado, frost e RDM.</p>
+          <div class="product-card-footer">
+            <button class="btn-card" onclick="event.stopPropagation();location.href='../contato.html'">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+            </button>
+          </div>
+        </div>
+      </article>
+
+      <article class="product-card reveal reveal-delay-2" id="spot-iron-600-cmy" onclick="location.href='spot-iron-600-cmy.html'" style="cursor:pointer;">
+        <div class="product-card-img">
+          <img src="../equipamentos/spot-1.jpg" alt="Spot Iron 600 CMY" style="width:100%;height:100%;object-fit:cover;">
+        </div>
+        <div class="product-card-body">
+          <p class="product-card-category">Moving Head Spot</p>
+          <h3 class="product-card-name">Spot Iron 600 CMY</h3>
+          <p class="product-card-desc">CMY + CTO linear, zoom 5–55°, foco motorizado e função follow spot exclusiva.</p>
+          <div class="product-card-footer">
+            <button class="btn-card" onclick="event.stopPropagation();location.href='../contato.html'">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+            </button>
+          </div>
+        </div>
+      </article>
+
+      <article class="product-card reveal">
+        <div class="product-card-img">
+          <div class="img-placeholder">
+            <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.5">
+              <rect x="10" y="20" width="44" height="26" rx="4"/>
+              <rect x="16" y="26" width="32" height="14" rx="2" fill="rgba(200,80,192,0.1)"/>
+              <path d="M22 26v14M32 26v14M42 26v14" stroke-width="0.5" stroke="rgba(200,80,192,0.5)"/>
+            </svg>
+            <span>Strobe Profissional</span>
+          </div>
+        </div>
+        <div class="product-card-body">
+          <p class="product-card-category">Strobe</p>
+          <h3 class="product-card-name">Strobe LED 1500W DMX</h3>
+          <p class="product-card-desc">Potência máxima de 1500W com frequência ajustável. Efeito strobe e warm white.</p>
+          <div class="product-card-footer">
+            <span class="product-price">R$ 720 <small>/ unid.</small></span>
+            <button class="btn-card">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+            </button>
+          </div>
+        </div>
+      </article>
+
+      <article class="product-card reveal reveal-delay-1">
+        <div class="product-card-img">
+          <div class="img-placeholder">
+            <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.5">
+              <path d="M20 40l-8 12h40L44 40z"/>
+              <circle cx="32" cy="24" r="14"/>
+              <circle cx="32" cy="24" r="6" fill="rgba(0,212,255,0.2)"/>
+              <path d="M32 10V4M32 44v6M18 24H12M52 24h-6" stroke-width="1" stroke="rgba(0,212,255,0.5)"/>
+            </svg>
+            <span>Follow Spot 575W</span>
+          </div>
+          <span class="badge">Pro</span>
+        </div>
+        <div class="product-card-body">
+          <p class="product-card-category">Follow Spot</p>
+          <h3 class="product-card-name">Follow Spot 575W HID</h3>
+          <p class="product-card-desc">Seguidor manual com lâmpada de 575W, íris, dimmer e 6 filtros de cor.</p>
+          <div class="product-card-footer">
+            <span class="product-price">R$ 1.980 <small>/ unid.</small></span>
+            <button class="btn-card">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+            </button>
+          </div>
+        </div>
+      </article>
+
+      <article class="product-card reveal reveal-delay-2">
+        <div class="product-card-img">
+          <div class="img-placeholder">
+            <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.5">
+              <rect x="18" y="14" width="28" height="36" rx="4"/>
+              <circle cx="32" cy="28" r="8" fill="rgba(200,80,192,0.1)"/>
+              <path d="M28 20l8 16M36 20l-8 16" stroke="rgba(200,80,192,0.6)" stroke-width="1"/>
+              <rect x="24" y="44" width="16" height="4" rx="1"/>
+            </svg>
+            <span>Moving Wash 300W</span>
+          </div>
+        </div>
+        <div class="product-card-body">
+          <p class="product-card-category">Moving Wash</p>
+          <h3 class="product-card-name">Moving Wash 300W LED</h3>
+          <p class="product-card-desc">Wash de alta potência com zoom motorizado 10°-60°. RGBWA+UV, pan/tilt infinito.</p>
+          <div class="product-card-footer">
+            <span class="product-price">R$ 3.650 <small>/ unid.</small></span>
+            <button class="btn-card">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+            </button>
+          </div>
+        </div>
+      </article>
+
+    </div>
+
+    <div style="text-align:center; padding: 20px 0 60px; reveal">
+      <a href="../contato.html" class="btn btn-primary">Solicitar Orçamento</a>
+    </div>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="container">
+    <div class="footer-bottom">
+      <p>© 2025 New Light by Rocca. Todos os direitos reservados.</p>
+      <a href="../index.html" class="btn btn-ghost" style="font-size:0.78rem; padding: 8px 20px;">← Voltar ao início</a>
+    </div>
+  </div>
+</footer>
+
+<script src="../js/main.js"></script>
+<script>
+  document.querySelectorAll('.filter-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+    });
+  });
+</script>
+</body>
+</html>
+
